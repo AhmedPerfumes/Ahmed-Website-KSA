@@ -98,6 +98,7 @@ const STATIC_PAGES = [
     { path: "/shop" },
     { path: "/sale" },
     { path: "/about", lastMod: "2026-06-01" },
+    {path:"/oud-roses-auric",lastMod:"2026-06-01",},
     { path: "/contact", lastMod: "2026-06-01" },
     { path: "/store-locator", lastMod: "2026-06-01" },
     { path: "/shipping-and-delivery", lastMod: "2026-06-01" },
