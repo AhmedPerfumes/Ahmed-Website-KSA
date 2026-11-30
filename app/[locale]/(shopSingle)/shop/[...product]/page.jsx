@@ -9,6 +9,8 @@ import { headers } from 'next/headers';
 import CollapsibleDescription from "@/components/shoplist/CollapsibleDescription";
 import { sanitizeText } from "@/utlis/seoHelper";
 
+import he from "he";
+
 function getRequestOrigin() {
   const defaultOrigin = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://ksa.ahmedalmaghribi.com";
   try {
@@ -100,7 +102,7 @@ const ProductSchema = ({ category, subcategory, product }) => {
   const jsonLd = {
     "@context": "https://schema.org/",
     "@type": "Product",
-    name: product.product_name,
+    name: he.decode(product.product_name),
     image: images,
     description: product.description.replace(/<\/?[^>]+(>|$)/g, "").trim(),
     sku: product.sku,
@@ -109,10 +111,13 @@ const ProductSchema = ({ category, subcategory, product }) => {
       "@type": "Offer",
       priceCurrency: "SAR",
       price: product.price,
-      url: `https://ksa.ahmedalmaghribi.com/en/shop/${category}/${subcategory}/${product.product_name
-        .split(" ")
-        .join("-")
-        .toLowerCase()}`,
+      url: `https://ksa.ahmedalmaghribi.com/en/shop/${category}/${subcategory}/${he
+      .decode(product.product_name)
+      .replace(/&/g, "")
+      .trim()
+      .split(/\s+/)
+      .join("-")
+      .toLowerCase()}`,
       availability:
         product.product_qty <= 0
           ? "https://schema.org/OutOfStock"

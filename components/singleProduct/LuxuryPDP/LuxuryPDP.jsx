@@ -1,5 +1,5 @@
 "use client";
-
+import he from "he";
 /**
  * LuxuryPDP — Main Product Detail Page Orchestration Component
  *
@@ -153,7 +153,13 @@ const LuxuryPDP = ({ product, category, subcategory }) => {
       <ProductSchema
         product={product}
         reviews={reviews}
-        canonicalUrl={`${process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://ksa.ahmedalmaghribi.com"}/${locale}/shop/${category}/${subcategory}/${String(product.product_name || "").trim().split(" ").join("-").toLowerCase()}`}
+        canonicalUrl={`${process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://ksa.ahmedalmaghribi.com"}/${locale}/shop/${category}/${subcategory}/${he
+        .decode(String(product.product_name || ""))
+        .replace(/&/g, "")
+        .trim()
+        .split(/\s+/)
+        .join("-")
+        .toLowerCase()}`}
       />
 
       {/* ── Section 1: Trust / Announcement Bar ── */}

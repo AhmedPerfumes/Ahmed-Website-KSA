@@ -189,7 +189,7 @@ const ShopPage8 = async ({ params }) => {
     perfumes: "العطور",
     "gift-sets": "مجموعات الهدايا",
     dakhoon: "الدخون",
-    gel: "الجيل",
+    gel: "جل الجسم",
     "hair-mist": "عطر الشعر",
     "concentrated-parfum": "العطر المركز",
     "online-exclusive": "حصري على الإنترنت",

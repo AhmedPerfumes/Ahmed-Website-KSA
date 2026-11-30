@@ -3,13 +3,13 @@
 // import HeroBanner from "@/components/homepage/HeroBanner"; // ← restore to revert
 import VideoHeroBanner from "@/components/homepage/VideoHeroBanner";
 import dynamic from "next/dynamic";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 /* ── Below-fold sections: code-split so their JS chunks don't ship in the
    initial bundle. Loaded on demand but mounted immediately so the footer
    never floats above content regardless of whether HeroBanner is on or off. ── */
 
-const BestSellers = dynamic(() => import("@/components/homepage/BestSellers"), { ssr: false });
+// const BestSellers = dynamic(() => import("@/components/homepage/BestSellers"), { ssr: false });
 // const CollectionShowcase = dynamic(() => import("@/components/homepage/CollectionShowcase"), { ssr: false });
 // const OffersBanner = dynamic(() => import("@/components/homepage/OffersBanner"), { ssr: false });
 const SpecialOffers = dynamic(() => import("@/components/homepage/SpecialOffers"), { ssr: false });
@@ -27,6 +27,8 @@ const DakhoonSection = dynamic(() => import("@/components/homepage/DakhoonSectio
 const CareEssentials = dynamic(() => import("@/components/homepage/CareEssentials"), { ssr: false });
 const SmallBanner = dynamic(() => import("@/components/homepage/SmallBanner"), { ssr: false });
 
+import BestSellers from "@/components/homepage/BestSellers";
+
 /**
  * HomePage — Ahmed Al Maghribi Perfumes (KSA)
  *
@@ -41,6 +43,7 @@ const SmallBanner = dynamic(() => import("@/components/homepage/SmallBanner"), {
 const HomePage = ({ initialSliders = [], initialMobileSliders = [] }) => {
     // Oud & Roses Auric hero — separate EN/AR cuts; "full" = 16:9 desktop, "reel" = 9:16 mobile
     const lang = useLocale() === "ar" ? "ar" : "en";
+    const t      = useTranslations();
     const auric = "/assets/videos/auric";
     return (
         <div id="main">

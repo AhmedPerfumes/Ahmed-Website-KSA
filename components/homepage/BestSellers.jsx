@@ -141,28 +141,30 @@ export default function BestSellers() {
     }, []);
 
     /* ── Skeleton (initial load only) ───────────────────────── */
-    if (isMenuLoading || loading) return (
-        <section className="best-sellers" id="best-sellers">
-            <div className="best-sellers__inner">
-                <div className="best-sellers__head">
-                    <div className="bs-skel-line bs-skel-line--eyebrow" />
-                    <div className="bs-skel-line bs-skel-line--title"   />
+    if (isMenuLoading || loading) {
+        return (
+            <section className="best-sellers" id="best-sellers">
+                <div className="best-sellers__inner">
+
+                    <div className="best-sellers__head">
+                        <span className="best-sellers__eyebrow">{t("Best Sellers")}</span>
+                        <h1 className="best-sellers__title">{t("EXPLORE THE BEST PERFUMES")}</h1>
+                    </div>
+
+                    <div className="bs-skel-row">
+                        {[...Array(4)].map((_, i) => (
+                            <div key={i} className="bs-skel-card">
+                                <div className="bs-skel-card__img" />
+                                <div className="bs-skel-line bs-skel-line--name" />
+                                <div className="bs-skel-line bs-skel-line--sub" />
+                            </div>
+                        ))}
+                    </div>
+
                 </div>
-                <div className="bs-skel-tabs">
-                    {[...Array(6)].map((_, i) => <div key={i} className="bs-skel-tab" />)}
-                </div>
-                <div className="bs-skel-row">
-                    {[...Array(4)].map((_, i) => (
-                        <div key={i} className="bs-skel-card">
-                            <div className="bs-skel-card__img" />
-                            <div className="bs-skel-line bs-skel-line--name" />
-                            <div className="bs-skel-line bs-skel-line--sub"  />
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+            </section>
+        );
+    }
 
     if (!Object.keys(allProducts).length) return null;
 
@@ -173,7 +175,7 @@ export default function BestSellers() {
                 {/* ── Centered heading ── */}
                 <div className="best-sellers__head">
                     <span className="best-sellers__eyebrow">{t("Best Sellers")}</span>
-                    <h1 className="best-sellers__title">{t("EXPLORE BY CATEGORY")}</h1>
+                    <h1 className="best-sellers__title">{t("EXPLORE THE BEST PERFUMES")}</h1>
                 </div>
 
                 {/* ── Centered underline tabs ── */}
