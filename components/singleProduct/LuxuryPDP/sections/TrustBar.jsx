@@ -31,8 +31,8 @@ const TrustBar = ({ text, link, linkText }) => {
           {text ||
             (isFreeShippingPromo
               ? isAr
-                ? "شحن مجاني لجميع الطلبات حتى 5 ديسمبر"
-                : "Free delivery on all orders until Dec 5"
+                ? "شحن مجاني لجميع الطلبات حتى 31 ديسمبر"
+                : "Free delivery on all orders until Dec 31"
               : isAr
               ? `شحن مجاني للطلبات الأكثر من ${freeShippingThreshold} ريال`
               : `Free delivery on orders above ${freeShippingThreshold} SAR`)}

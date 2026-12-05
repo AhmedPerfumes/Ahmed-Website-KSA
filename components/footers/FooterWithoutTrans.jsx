@@ -67,7 +67,7 @@ export default function Footer14() {
                 </h3>
                 <p className="service-promotion__content text-secondary mb-0 text-white">
                   {isFreeShippingPromoActive()
-                    ? "Free delivery on all orders until Dec 5"
+                    ? "Free delivery on all orders until Dec 31"
                     : `Free delivery on orders over SAR ${freeShippingThreshold}`}
                 </p>
               </div>
