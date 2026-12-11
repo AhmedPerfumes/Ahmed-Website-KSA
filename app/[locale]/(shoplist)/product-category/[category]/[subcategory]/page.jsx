@@ -5,6 +5,7 @@ import React from "react";
 import QuickView from "@/components/modals/QuickView";
 import CollapsibleDescription from "@/components/shoplist/CollapsibleDescription";
 import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 
 function getRequestOrigin() {
   const defaultOrigin = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://ksa.ahmedalmaghribi.com";
@@ -47,10 +48,17 @@ async function getCategorySubCategory(categoryName, subCategoryName) {
       },
     }
   );
+  // Unknown category/subcategory -> real 404. The Laravel API answers HTTP 500
+  // (unhandled exception) when it doesn't exist, so any non-OK status means "not found".
   if (!response.ok) {
-    throw new Error("Network response was not ok");
+    notFound();
   }
-  return response.json();
+  const json = await response.json();
+  const hasProducts = Array.isArray(json?.products) && json.products.length > 0;
+  if (!json || (!hasProducts && !json.image && !json.description)) {
+    notFound();
+  }
+  return json;
 }
 
 async function getProductCategorySEO(categoryName, subCategoryName) {
@@ -89,6 +97,11 @@ export async function generateMetadata({ params }) {
 
   const baseUrl = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://ksa.ahmedalmaghribi.com";
   const canonicalUrl = `${baseUrl}/${locale}/product-category/${category}/${subcategory}`;
+
+  // Real HTTP 404 for unknown subcategories (outside try/catch; notFound() throws)
+  await getCategorySubCategory(category, subcategory).catch((e) => {
+    if (e?.digest === "NEXT_NOT_FOUND") throw e;
+  });
 
   try {
     const data = await getProductCategorySEO(category, subcategory);
@@ -170,6 +183,11 @@ export async function generateMetadata({ params }) {
 
 const ShopPage8 = async ({ params }) => {
   const { category, subcategory, locale } = params;
+
+  // Unknown subcategory -> 404 (notFound() must not be swallowed by the catch below)
+  await getCategorySubCategory(category, subcategory).catch((e) => {
+    if (e?.digest === "NEXT_NOT_FOUND") throw e;
+  });
 
   try {
     const data = await getCategorySubCategory(category, subcategory);

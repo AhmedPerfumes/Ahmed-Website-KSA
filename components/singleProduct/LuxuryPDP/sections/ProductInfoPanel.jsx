@@ -531,9 +531,9 @@ const ProductInfoPanel = ({ product, category, subcategory, reviews = [], review
       <nav aria-label="Breadcrumb" className="pdp-info__breadcrumb">
         <Link href={`/${locale}`}>{t("Home")}</Link>
         <span aria-hidden="true">›</span>
-        <Link href={`/${locale}/shop/${category}`}>{t(catLabel)}</Link>
+        <Link href={`/${locale}/product-category/${category}`}>{t(catLabel)}</Link>
         <span aria-hidden="true">›</span>
-        <Link href={`/${locale}/shop/${category}/${subcategory}`}>{t(subcatLabel)}</Link>
+        <Link href={`/${locale}/product-category/${category}/${subcategory}`}>{t(subcatLabel)}</Link>
         <span aria-hidden="true">›</span>
         <span aria-current="page">{productName}</span>
       </nav>

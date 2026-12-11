@@ -5,6 +5,7 @@ import SingleProduct11 from "@/components/singleProduct/SingleProduct11";
 import React from "react";
 // import { allProducts } from "@/data/products";
 import Head from "next/head";
+import { notFound } from "next/navigation";
 import { headers } from 'next/headers';
 import CollapsibleDescription from "@/components/shoplist/CollapsibleDescription";
 import { sanitizeText } from "@/utlis/seoHelper";
@@ -45,13 +46,56 @@ async function getproduct(categoryName, subCategoryName, product) {
         revalidate: 604800 // 7 days
       },
     });
-    if (!response.ok) {
+    // Missing product (4xx) -> null so the page can return a real 404.
+    if (response.status >= 400 && response.status < 500) {
       return null;
     }
-    return await response.json();
+    if (!response.ok) {
+      throw new Error(`Products API error: ${response.status}`);
+    }
+    const json = await response.json();
+    // API answered but found no product
+    if (!json || typeof json !== "object" || !json.product_name) {
+      return null;
+    }
+    return json;
   } catch (e) {
+    // Network/5xx errors are rethrown (undefined = unknown), not treated as 404
     console.error("getproduct error:", e);
-    return null;
+    throw e;
+  }
+}
+
+// Returns product data, or calls notFound() when the API has no such product.
+async function getProductOr404(categoryName, subCategoryName, product) {
+  if (!categoryName || !subCategoryName || !product) notFound();
+  let data;
+  try {
+    data = await getproduct(categoryName, subCategoryName, product);
+  } catch {
+    return undefined; // transient error: let the caller fall back to its error UI
+  }
+  if (data === null) notFound();
+  return data;
+}
+
+// Reviews are fetched on the server so they (and the rating schema) are in the HTML.
+async function getReviews(productId) {
+  if (!productId) return [];
+  try {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}api/products/${productId}/reviews`,
+      {
+        headers: { Accept: "application/json", origin: getRequestOrigin() },
+        next: { tags: ["reviews", `reviews-${productId}`], revalidate: 3600 },
+      }
+    );
+    if (!response.ok) return [];
+    const data = await response.json();
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    console.error("getReviews error:", e);
+    return [];
   }
 }
 
@@ -137,6 +181,9 @@ export async function generateMetadata({ params }) {
   const locale = resolvedParams?.locale || "en";
   const [categoryName, subCategoryName, product] = resolvedParams?.product || [];
   const isAr = locale === "ar";
+
+  // Must run outside try/catch; gives a real HTTP 404 for unknown products.
+  await getProductOr404(categoryName, subCategoryName, product);
 
   const baseUrl = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://ksa.ahmedalmaghribi.com";
   const canonicalPath = `shop/${categoryName}/${subCategoryName}/${product}`;
@@ -300,9 +347,11 @@ export async function generateMetadata({ params }) {
 const ProductDetailsPage16 = async ({ params }) => {
   const {locale} = params;
   const [categoryName, subCategoryName, product] = params.product;
-  // console.log(categoryName, subCategoryName, product);
+  // Unknown product -> 404 (outside try/catch so it isn't swallowed)
+  await getProductOr404(categoryName, subCategoryName, product);
   try {
     const data = await getproduct(categoryName, subCategoryName, product);
+    const initialReviews = await getReviews(data?.product_id);
     const activeDescription = locale === 'ar' ? (data.seo_content_ar || data.seo_content) : data.seo_content;
     const title = locale === 'ar' ? "عن هذا المنتج" : "About this Product";
     // console.log(data);
@@ -344,7 +393,7 @@ const ProductDetailsPage16 = async ({ params }) => {
         {/* Product JSON-LD is rendered once by LuxuryPDP/ProductSchema */}
         <main>
           <div className="mb-md-1 pb-md-3"></div>
-          <SingleProduct11 category={ categoryName } subcategory={ subCategoryName } product={ data } />
+          <SingleProduct11 category={ categoryName } subcategory={ subCategoryName } product={ data } initialReviews={ initialReviews } />
           <RelatedSlider relatedProds={ data.related_prods }/>
           <CollapsibleDescription description={activeDescription} title={title} />
         </main>
