@@ -1,4 +1,5 @@
 "use client";
+import { safeBtoa, safeAtob } from '@/lib/base64';
 
 import { useContextElement } from "@/context/Context";
 import { useUser } from "@/context/UserContext";
@@ -173,7 +174,7 @@ export default function CheckoutClassic() {
     let customerId = null;
     const userStr = localStorage.getItem('user');
     if (userStr) {
-      const u = JSON.parse(atob(userStr));
+      const u = JSON.parse(safeAtob(userStr));
       customerId = u.id;
       email = u.email || ''; mobile = u.phone || u.mobile || '';
       const parts = (u.name || '').split(' ');
@@ -204,7 +205,7 @@ export default function CheckoutClassic() {
         .then(data => {
           const stored = localStorage.getItem('address');
           let defaultId = null;
-          if (stored) { try { defaultId = JSON.parse(atob(stored)).id; } catch { } }
+          if (stored) { try { defaultId = JSON.parse(safeAtob(stored)).id; } catch { } }
           const base = { id: -1, ...defaultInfo, area: '', building: '', building_name: '', province: '', short_national_address: '', isDefault: false };
           if (data.addresses && data.addresses.length) {
             const parsed = data.addresses.map(a => ({
@@ -517,7 +518,7 @@ export default function CheckoutClassic() {
     try {
       const token = localStorage.getItem('token');
       const userRaw = localStorage.getItem('user');
-      const cid = userRaw ? JSON.parse(atob(userRaw)).id : null;
+      const cid = userRaw ? JSON.parse(safeAtob(userRaw)).id : null;
       if (cid) {
         const resp = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/customerAddressUpdate`, {
           method: 'POST', headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
@@ -566,7 +567,7 @@ export default function CheckoutClassic() {
 
   const applyCoupon = async e => {
     e.preventDefault();
-    const user = isLoggedIn ? JSON.parse(atob(localStorage.getItem('user'))) : null;
+    const user = isLoggedIn ? JSON.parse(safeAtob(localStorage.getItem('user'))) : null;
     if (!couponCode.trim()) { setCouponError(tc('couponRequired')); return; }
     if (!isOTPVerified && !isLoggedIn) { setCouponError(tc('verifyMobileFirst')); return; }
     const eligibleItems = cartProducts.filter(i => !i.discount && !i.is_gift);
@@ -658,7 +659,7 @@ export default function CheckoutClassic() {
     const servicePrice = shippingServiceCharges[1].price;
     const servicePriceVat = servicePrice / 100 * vatTax.percentage;
     let userJson = null;
-    if (isLoggedIn) { userJson = JSON.parse(atob(localStorage.getItem('user'))); }
+    if (isLoggedIn) { userJson = JSON.parse(safeAtob(localStorage.getItem('user'))); }
     const { shippingAdd, note, password, otp, ...cleanFormData } = formData;
     const additionalFields = { ...cleanFormData, products: mapProductsFromFormData(cartProducts), payment_method: selectedOption, shippingPrice, shippingPriceVat, servicePrice, servicePriceVat, vatTax: vatTax.percentage, totalPrice, finalPrice, customer_id: userJson ? userJson.id : null, locale, couponCode, couponData };
     const token = localStorage.getItem('token');

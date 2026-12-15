@@ -1,4 +1,5 @@
 "use client";
+import { safeBtoa, safeAtob } from '@/lib/base64';
 import React, { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 
@@ -17,7 +18,7 @@ export default function MyCoupons() {
 
     if (raw) {
       try {
-        user = JSON.parse(atob(raw)); // decode base64 JSON
+        user = JSON.parse(safeAtob(raw)); // decode base64 JSON
       } catch (e) {
         console.error("Failed to decode user:", e);
       }
