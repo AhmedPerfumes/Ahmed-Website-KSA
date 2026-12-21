@@ -114,119 +114,120 @@ export async function generateMetadata({ params }) {
   const canonicalUrl = `${baseUrl}/${locale}/blog/${blogName}`;
 
   // Gives a real HTTP 404 for unknown posts (notFound() throws, so keep it outside try/catch)
-  await getBlog(blogName, locale).catch((e) => {
-    if (e?.digest === "NEXT_NOT_FOUND" || String(e?.digest).startsWith("NEXT_REDIRECT")) throw e;
-  });
+    const blog = await getBlog(blogName, locale).catch((e) => {
+      if (e?.digest === "NEXT_NOT_FOUND" || String(e?.digest).startsWith("NEXT_REDIRECT")) throw e;
+      return null;
+    });
 
-  try {
-    const data = await getBlogSEO(blogName);
-    const meta = typeof data?.meta_value === "string" ? (JSON.parse(data.meta_value)[0] || {}) : (Array.isArray(data?.meta_value) ? (data.meta_value[0] || {}) : (data?.meta_value || {}));
+    try {
+      const data = await getBlogSEO(blogName);
+      const meta = typeof data?.meta_value === "string" ? (JSON.parse(data.meta_value)[0] || {}) : (Array.isArray(data?.meta_value) ? (data.meta_value[0] || {}) : (data?.meta_value || {}));
 
-    // Select Arabic SEO fields only if locale is ar and values exist
-    const seoTitle =
+      // Select Arabic SEO fields only if locale is ar and values exist
+      const seoTitle =
       locale === "ar"
-        ? (meta.seo_title_ar || "اشترِ أفضل العطور عبر الإنترنت | أحمد المغربي للعطور")
+        ? (meta.seo_title_ar || blog?.name)
         : meta.seo_title;
 
-    const seoDescription =
+      const seoDescription =
       locale === "ar"
-        ? (meta.seo_description_ar || "اشترِ أفضل العطور عبر الإنترنت من أحمد المغربي للعطور.")
+        ? (meta.seo_description_ar || blog?.description)
         : meta.seo_description;
 
-    const fullTitle = seoTitle ? `${seoTitle}` : locale === "ar"
-      ? "اشترِ أفضل العطور عبر الإنترنت | أحمد المغربي للعطور"
-      : "Buy Best Perfumes Online | Ahmed Al Maghribi Perfumes";
-    const cleanDesc = seoDescription ? seoDescription.replace(/<\/?[^>]+(>|$)/g, "").trim() : locale === "ar"
-      ? "اشترِ أفضل العطور عبر الإنترنت من أحمد المغربي للعطور."
-      : "Buy Best Perfumes Online Ahmed Al Maghribi Perfumes.";
-
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://ksaadmin.ahmedalmaghribi.com/";
-    const normalizedApiUrl = apiUrl.endsWith("/") ? apiUrl : `${apiUrl}/`;
-    const ogImage = meta.seo_image
-      ? `${normalizedApiUrl}storage/${meta.seo_image}`
-      : `${baseUrl}/assets/images/about/ahmed-logo.png`;
-
-    return {
-      metadataBase: new URL(baseUrl),
-      title: fullTitle,
-      description: cleanDesc,
-      icons: {
-        icon: "/assets/images/ahmed-favicon.png",
-        shortcut: "/assets/images/ahmed-favicon.png",
-        apple: "/assets/images/ahmed-favicon.png",
-      },
-      alternates: {
-        canonical: canonicalUrl,
-        languages: {
-          [locale === "ar" ? "ar-SA" : "en"]: `${baseUrl}/${locale}/blog/${blogName}`,
-          "x-default": `${baseUrl}/${locale}/blog/${blogName}`,
-        },
-      },
-      openGraph: {
-        type: "article",
-        locale: locale === "ar" ? "ar_SA" : "en_US",
-        url: canonicalUrl,
-        siteName: "Ahmed Al Maghribi Perfumes",
-        title: fullTitle,
-        description: cleanDesc,
-        images: [
-          {
-            url: ogImage,
-            width: 1200,
-            height: 630,
-            alt: fullTitle,
-          },
-        ],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: fullTitle,
-        description: cleanDesc,
-        images: [ogImage],
-      },
-    };
-  } catch (error) {
-    console.error("Error generating metadata:", error);
-    return {
-      title: locale === "ar"
+      const fullTitle = seoTitle ? `${seoTitle}` : locale === "ar"
         ? "اشترِ أفضل العطور عبر الإنترنت | أحمد المغربي للعطور"
-        : "Buy Best Perfumes Online | Ahmed Al Maghribi Perfumes",
-
-      description: locale === "ar"
+        : "Buy Best Perfumes Online | Ahmed Al Maghribi Perfumes";
+      const cleanDesc = seoDescription ? seoDescription.replace(/<\/?[^>]+(>|$)/g, "").trim() : locale === "ar"
         ? "اشترِ أفضل العطور عبر الإنترنت من أحمد المغربي للعطور."
-        : "Buy Best Perfumes Online Ahmed Al Maghribi Perfumes."
-    };
+        : "Buy Best Perfumes Online Ahmed Al Maghribi Perfumes.";
+
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://ksaadmin.ahmedalmaghribi.com/";
+      const normalizedApiUrl = apiUrl.endsWith("/") ? apiUrl : `${apiUrl}/`;
+      const ogImage = meta.seo_image
+        ? `${normalizedApiUrl}storage/${meta.seo_image}`
+        : `${baseUrl}/assets/images/about/ahmed-logo.png`;
+
+      return {
+        metadataBase: new URL(baseUrl),
+        title: fullTitle,
+        description: cleanDesc,
+        icons: {
+          icon: "/assets/images/ahmed-favicon.png",
+          shortcut: "/assets/images/ahmed-favicon.png",
+          apple: "/assets/images/ahmed-favicon.png",
+        },
+        alternates: {
+          canonical: canonicalUrl,
+          languages: {
+            [locale === "ar" ? "ar-SA" : "en"]: `${baseUrl}/${locale}/blog/${blogName}`,
+            "x-default": `${baseUrl}/${locale}/blog/${blogName}`,
+          },
+        },
+        openGraph: {
+          type: "article",
+          locale: locale === "ar" ? "ar_SA" : "en_US",
+          url: canonicalUrl,
+          siteName: "Ahmed Al Maghribi Perfumes",
+          title: fullTitle,
+          description: cleanDesc,
+          images: [
+            {
+              url: ogImage,
+              width: 1200,
+              height: 630,
+              alt: fullTitle,
+            },
+          ],
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: fullTitle,
+          description: cleanDesc,
+          images: [ogImage],
+        },
+      };
+    } catch (error) {
+      console.error("Error generating metadata:", error);
+      return {
+        title: locale === "ar"
+          ? "اشترِ أفضل العطور عبر الإنترنت | أحمد المغربي للعطور"
+          : "Buy Best Perfumes Online | Ahmed Al Maghribi Perfumes",
+
+        description: locale === "ar"
+          ? "اشترِ أفضل العطور عبر الإنترنت من أحمد المغربي للعطور."
+          : "Buy Best Perfumes Online Ahmed Al Maghribi Perfumes."
+      };
+    }
   }
-}
 
 
 const BlogDetailsPage = async ({ params }) => {
-  const resolvedParams = await params;
-  const { blogName, locale } = resolvedParams || {};
-  // console.log(blogName);
-  let data;
-  try {
-    data = await getBlog(blogName, locale);
-  } catch (error) {
-    if (error?.digest === "NEXT_NOT_FOUND" || String(error?.digest).startsWith("NEXT_REDIRECT")) throw error;
-    console.error(error);
-    return <p>Failed to load data.</p>;
+    const resolvedParams = await params;
+    const { blogName, locale } = resolvedParams || {};
+    // console.log(blogName);
+    let data;
+    try {
+      data = await getBlog(blogName, locale);
+    } catch (error) {
+      if (error?.digest === "NEXT_NOT_FOUND" || String(error?.digest).startsWith("NEXT_REDIRECT")) throw error;
+      console.error(error);
+      return <p>Failed to load data.</p>;
+    }
+    try {
+      // console.log(data);
+      return (
+        <>
+          <main className="page-wrapper">
+            <div className="mb-4 pb-4"></div>
+            <BlogDetails blog={data} locale={locale} />
+          </main>
+          <Footer14 />
+        </>
+      );
+    } catch (error) {
+      console.error(error);
+      return <p>Failed to load data.</p>;
+    }
   }
-  try {
-    // console.log(data);
-    return (
-      <>
-        <main className="page-wrapper">
-          <div className="mb-4 pb-4"></div>
-          <BlogDetails blog={data} locale={locale} />
-        </main>
-        <Footer14 />
-      </>
-    );
-  } catch (error) {
-    console.error(error);
-    return <p>Failed to load data.</p>;
-  }
-}
 
-export default BlogDetailsPage;
+  export default BlogDetailsPage;
