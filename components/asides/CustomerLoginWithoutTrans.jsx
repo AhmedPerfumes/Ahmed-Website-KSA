@@ -1,4 +1,5 @@
 "use client";
+import { safeBtoa, safeAtob } from '@/lib/base64';
 
 import { closeModalUserlogin } from "@/utlis/aside";
 import Link from "next/link";
@@ -120,7 +121,7 @@ export default function CustomerLogin() {
         setSuccess(data.message);
         setError(null);
         localStorage.setItem('token', data.access_token);
-        localStorage.setItem('user', btoa(JSON.stringify(data.data)));
+        localStorage.setItem('user', safeBtoa(JSON.stringify(data.data)));
         setTimeout(() => window.location.href='/', 1000);
       }
       // console.log(data);

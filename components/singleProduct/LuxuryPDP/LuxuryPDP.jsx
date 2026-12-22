@@ -40,9 +40,10 @@ import StickyATC from "./StickyATC";
 import ProductSchema from "./ProductSchema";
 
 // ── Below-fold sections (lazy loaded)
+// SSR enabled so review text is present in the server-rendered HTML for crawlers.
 const CustomerReviews = dynamic(
   () => import("../New/ProductInfoTabs/CustomerReviews"),
-  { ssr: false, loading: () => null }
+  { loading: () => null }
 );
 
 const FAQSection = dynamic(() => import("./sections/FAQSection"), {
@@ -100,10 +101,10 @@ const useFadeInObserver = () => {
 
 /* ──────────────────────────────────────────────────────────────── */
 
-const LuxuryPDP = ({ product, category, subcategory }) => {
+const LuxuryPDP = ({ product, category, subcategory, initialReviews = null }) => {
   const locale = useLocale();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [reviews, setReviews] = useState([]);
+  const [reviews, setReviews] = useState(Array.isArray(initialReviews) ? initialReviews : []);
   const [reviewsLoading, setReviewsLoading] = useState(false);
 
   // Fade-in animation setup
@@ -119,6 +120,8 @@ const LuxuryPDP = ({ product, category, subcategory }) => {
   // Fetch reviews after mount (deferred for performance)
   useEffect(() => {
     if (!product?.product_id) return;
+    // Reviews already rendered by the server -> no need to refetch on mount
+    if (Array.isArray(initialReviews)) return;
     setReviewsLoading(true);
 
     fetch(

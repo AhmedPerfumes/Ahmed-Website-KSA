@@ -4,6 +4,7 @@ import React from "react";
 import QuickView from "@/components/modals/QuickView";
 import CollapsibleDescription from "@/components/shoplist/CollapsibleDescription";
 import { headers } from 'next/headers';
+import { notFound } from "next/navigation";
 
 // export const metadata = {
 //   title: "Perfumes | Buy Best Perfumes Online | Ahmed Perfume",
@@ -54,10 +55,18 @@ async function getCategorySubCategory(categoryName) {
       revalidate: 604800 // 7 days
     },
   });
+  // Unknown category -> real 404. The Laravel API answers HTTP 500 (unhandled
+  // exception) when the category doesn't exist, so any non-OK status means "not found".
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    notFound();
   }
-  return response.json();
+  const json = await response.json();
+  const hasProducts = Array.isArray(json?.products) && json.products.length > 0;
+  const hasSubs = Array.isArray(json?.productSubCategories) && json.productSubCategories.length > 0;
+  if (!json || (!hasProducts && !hasSubs)) {
+    notFound();
+  }
+  return json;
 }
 async function getProductCategorySEO(categoryName) {
   // console.log(`${process.env.NEXT_PUBLIC_API_URL}api/products`, {
@@ -108,6 +117,11 @@ export async function generateMetadata({ params }) {
   const baseUrl = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://ksa.ahmedalmaghribi.com";
 
   const canonicalUrl = `${baseUrl}/${locale}/product-category/${category}`;
+
+  // Real HTTP 404 for unknown categories (outside try/catch; notFound() throws)
+  await getCategorySubCategory(category).catch((e) => {
+    if (e?.digest === "NEXT_NOT_FOUND") throw e;
+  });
 
   try {
     const data = await getProductCategorySEO(category);
@@ -202,8 +216,28 @@ const ShopPage8 = async ({ params }) => {
 
   const categoryLabelAr = arabicLabels[category] || categoryLabel;
 
+  let data;
   try {
-    const data = await getCategorySubCategory(category);
+    data = await getCategorySubCategory(category);
+  } catch (error) {
+    if (error?.digest === "NEXT_NOT_FOUND") throw error;
+    console.error(error);
+    return (
+      <>
+        <main className="page-wrapper">
+          <h1 style={{ textAlign: "center", padding: "4rem 1rem", fontSize: "1.2rem" }}>
+            {categoryLabel}
+          </h1>
+          <p style={{ textAlign: "center", color: "#888" }}>
+            No products found. Please try again later.
+          </p>
+        </main>
+        <Footer14 />
+      </>
+    );
+  }
+
+  try {
     const activeDescription = locale === 'ar' ? data.description_ar : data.description;
 
     return data && (

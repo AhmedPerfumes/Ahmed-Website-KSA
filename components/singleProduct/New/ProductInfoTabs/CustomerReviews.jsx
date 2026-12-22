@@ -1,3 +1,4 @@
+import { safeBtoa, safeAtob } from '@/lib/base64';
 import { useTranslations, useLocale } from 'next-intl';
 import he from 'he';
 import React, { useState, useEffect, useMemo } from 'react';
@@ -258,7 +259,7 @@ const ReviewFormModal = ({ show, onClose, productId, onReviewSubmitted, t: tProp
             const userStr = localStorage.getItem('user');
             if (userStr) {
                 try {
-                    const u = JSON.parse(atob(userStr));
+                    const u = JSON.parse(safeAtob(userStr));
                     setFormData(prev => ({ ...prev, name: u.name || '', email: u.email || '', phone: u.phone || '' }));
                 } catch (e) { }
             }
@@ -272,7 +273,7 @@ const ReviewFormModal = ({ show, onClose, productId, onReviewSubmitted, t: tProp
         } else {
             const userStr = localStorage.getItem('user');
             let originalName = '';
-            if (userStr) { try { originalName = JSON.parse(atob(userStr)).name; } catch (e) { } }
+            if (userStr) { try { originalName = JSON.parse(safeAtob(userStr)).name; } catch (e) { } }
             setFormData(prev => ({ ...prev, name: originalName }));
         }
     };

@@ -1,4 +1,5 @@
 "use client";
+import { safeBtoa, safeAtob } from '@/lib/base64';
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
@@ -57,7 +58,7 @@ export default function EditAddress() {
 
     if (raw) {
         try {
-            const user = JSON.parse(atob(raw));
+            const user = JSON.parse(safeAtob(raw));
             customer_id = user.id;
             // ⭐️ MODIFICATION: Extract name, email, and mobile from the decoded user object
             defaultUserInfo = {

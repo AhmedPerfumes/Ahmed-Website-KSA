@@ -131,6 +131,32 @@ const nextConfig = {
   },
   // basePath: '/ksa'
 
+  // 301 redirects handled in code (Cloudways limits to 25 rules).
+  // Add more entries to blogRedirects: oldSlug -> new locale + slug.
+  async redirects() {
+    const blogRedirects = [
+      { from: 'afdl-aatr-nsayy-lkl-mnasb', to: 'best-womens-perfume-occasions', toLocale: 'ar' },
+      { from: 'aatr-roz-dlyl-akhtyar-aatr-alord-almnasb-lk', to: 'rose-perfume-guide', toLocale: 'ar' },
+      { from: 'afdl-aatr-rgaly-lldoam-oalmnasbat-ahmd-almghrby', to: 'best-mens-perfume-work-occasions', toLocale: 'ar' },
+      { from: 'aatr-alsndl-afdl-alkhyarat-okyf-tkhtar-aatrk', to: 'sandalwood-perfume-guide', toLocale: 'ar' },
+      { from: 'afdl-mhlat-alaator-fy-alryad', to: 'best-perfume-shops-riyadh', toLocale: 'ar' },
+      { from: 'aarod-alyom-alotny-aator-96-dlyl-alakhtyar-2026', to: 'national-day-perfume-offers-2026', toLocale: 'ar' },
+      { from: 'dlyl-alaator-alnsayy-alraky-akhtary-tokyaak-alaatry', to: 'luxury-womens-perfume-signature', toLocale: 'ar' },
+      { from: 'agml-alaator-hsb-alrayh-dlylk-lakhtyar-aatrk-almthaly', to: 'best-perfumes-by-scent', toLocale: 'ar' },
+      { from: 'afkhm-alaator-alrgaly-kyf-tkhtar-aatrk-alfakhr', to: 'luxury-mens-perfumes-guide', toLocale: 'ar' },
+      { from: 'aator-nsayy-fakhr-dlylk-lakhtyar-alaatr-althy-ylyk-bk', to: 'luxury-womens-perfumes-guide', toLocale: 'ar' },
+      { from: 'aatr-nsayy-agml-alkhyarat-okyf-tkhtaryn-alansb-lk', to: 'beautiful-womens-perfume-guide', toLocale: 'ar' },
+      { from: 'dlyl-aator-alaanbr-kyf-tfhm-rayhth-otkhtar-alaatr-almnasb', to: 'amber-perfumes-guide', toLocale: 'ar' },
+      { from: 'akthr-alaator-mbyaaa-fy-alsaaody-dlylk-lakhtyar-alafdl', to: 'best-selling-perfumes-saudi-arabia', toLocale: 'ar' },
+      { from: 'aator-nsayy-fkhm-afdl-alkhyarat-mn-ahmd-almghrby', to: 'most-luxurious-womens-perfume', toLocale: 'ar' }
+    ];
+    return blogRedirects.map(({ from, to, toLocale }) => ({
+      source: `/:locale(en|ar)/blog/${from}`,
+      destination: `/${toLocale}/blog/${to}`,
+      permanent: true,
+    }));
+  },
+
   // ── 301 Redirects ──────────────────────────────────────────────────────────
   // Consolidates extrait-de-parfum products that were mistakenly indexed
   // under the /online-exclusive/online-exclusive/ path instead of the

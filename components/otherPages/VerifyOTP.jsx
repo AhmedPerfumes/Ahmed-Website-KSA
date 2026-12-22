@@ -1,4 +1,5 @@
 "use client";
+import { safeBtoa, safeAtob } from '@/lib/base64';
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from 'next/navigation';
@@ -60,7 +61,7 @@ export default function VerifyOTP() {
         setSuccess(srv(data.message, "accountVerified"));
         setError(null);
         localStorage.setItem('token', data.access_token);
-        localStorage.setItem('user', btoa(JSON.stringify(data.data)));
+        localStorage.setItem('user', safeBtoa(JSON.stringify(data.data)));
         // setTimeout(() => router.push('/'), 1000);
         setTimeout(() => window.location.href = `/${locale}`, 1000);
       }

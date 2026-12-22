@@ -14,7 +14,7 @@ import LuxuryPDP from "./LuxuryPDP/LuxuryPDP";
  *
  * All visual/UX logic lives in LuxuryPDP and its section components.
  */
-export default function SingleProduct11({ category, subcategory, product: initialProduct }) {
+export default function SingleProduct11({ category, subcategory, product: initialProduct, initialReviews = null }) {
   const locale = useLocale();
   const [product, setProduct] = useState(initialProduct);
 
@@ -86,6 +86,7 @@ export default function SingleProduct11({ category, subcategory, product: initia
       product={product}
       category={category}
       subcategory={subcategory}
+      initialReviews={initialReviews}
     />
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { safeBtoa, safeAtob } from '@/lib/base64';
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { Modal, Button, Form, Spinner } from "react-bootstrap";
@@ -96,7 +97,7 @@ export default function AccountOrders() {
     const raw = localStorage.getItem("user");
     if (raw) {
       try {
-        const u = JSON.parse(atob(raw));
+        const u = JSON.parse(safeAtob(raw));
         if (u?.id) setCustomerId(u.id);
       } catch (e) {
         console.error("Failed to decode user data", e);
