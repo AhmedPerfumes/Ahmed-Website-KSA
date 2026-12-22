@@ -589,6 +589,8 @@ export default function CheckoutClassic() {
 
   const mapProductsFromFormData = products => products.map(item => ({
     product_id: item.product_id, product_name: item.product_name, quantity: item.quantity,
+    product_qty: item.product_qty ?? null,
+    ...(item.added_at ? { added_at: item.added_at } : {}),
     category_name: item.category_name, subcategory_name: item.subcategory_name,
     coupon: item.coupon, discount: item.discount,
     ...('is_coupon' in item && { is_coupon: item.is_coupon }),
