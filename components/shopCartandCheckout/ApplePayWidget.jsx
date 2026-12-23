@@ -3,10 +3,9 @@
 /**
  * Direct Apple Pay checkout widget (PayTabs Direct Payment API).
  *
- * Visibility is decided by the backend only: the widget asks
- * `GET api/applePay/config` with the customer's bearer token and renders
- * nothing unless the server answers `{ eligible: true }`. No customer ID is
- * read or compared here; Laravel re-checks the allowlist on every call.
+ * Visibility is decided by the backend (`GET api/applePay/config`) plus
+ * browser/device capability (`ApplePaySession.canMakePayments()`). Works for
+ * both logged-in customers and guests.
  *
  * Flow: click → sync pre-checks → new ApplePaySession(...).begin()
  *   onvalidatemerchant  → POST api/applePay/validateMerchant
@@ -79,8 +78,6 @@ export default function ApplePayWidget({ locale, amount, disabled, isLoggedIn, s
   /* ---------- 1. Server-side eligibility ---------- */
   useEffect(() => {
     setConfig(null);
-    const token = localStorage.getItem("token");
-    if (!isLoggedIn || !token) return;
     const ctrl = new AbortController();
     fetch(`${API}api/applePay/config`, { headers: authHeaders(), signal: ctrl.signal, cache: "no-store" })
       .then(r => (r.ok ? r.json() : null))
@@ -149,6 +146,7 @@ export default function ApplePayWidget({ locale, amount, disabled, isLoggedIn, s
 
     setBusy(true);
     let orderCode = null; // reused if the customer retries with another card in the same sheet
+    let chargeToken = null; // returned by storeOrder so guests can authorize /applePay/charge
 
     session.onvalidatemerchant = async (event) => {
       try {
@@ -179,6 +177,7 @@ export default function ApplePayWidget({ locale, amount, disabled, isLoggedIn, s
             return;
           }
           orderCode = data.order_id;
+          chargeToken = data.charge_token || null;
         } catch {
           session.completePayment(S.STATUS_FAILURE);
           fail();
@@ -191,7 +190,12 @@ export default function ApplePayWidget({ locale, amount, disabled, isLoggedIn, s
       try {
         const res = await fetch(`${API}api/applePay/charge`, {
           method: "POST", headers: authHeaders(),
-          body: JSON.stringify({ order_code: orderCode, display_total: total, apple_pay_token: event.payment.token }),
+          body: JSON.stringify({
+            order_code: orderCode,
+            display_total: total,
+            apple_pay_token: event.payment.token,
+            ...(chargeToken && { charge_token: chargeToken }),
+          }),
         });
         result = await res.json().catch(() => null);
         if (!res.ok && !result?.status) result = { status: res.status >= 500 ? "pending" : "failed", message: firstError(result) };
