@@ -1,4 +1,5 @@
 "use client";
+import { safeBtoa, safeAtob } from '@/lib/base64';
 import React, { useState, useEffect } from "react";
 import { Modal, Button, Form, Alert } from "react-bootstrap";
 import { useLocale, useTranslations } from "next-intl";
@@ -48,7 +49,7 @@ export default function MyDetails() {
     const raw = localStorage.getItem("user");
     if (raw) {
       try {
-        const user = JSON.parse(atob(raw));
+        const user = JSON.parse(safeAtob(raw));
         setCustomerId(user.id);
       } catch {}
     }
@@ -89,7 +90,7 @@ export default function MyDetails() {
           email: json.customer_email || "",
           phone: json.customer_mobile || "",
         };
-        localStorage.setItem("user", btoa(JSON.stringify(user)));
+        localStorage.setItem("user", safeBtoa(JSON.stringify(user)));
       })
       .catch(() => {})
       .finally(() => setLoading(false));
@@ -232,7 +233,7 @@ const updatedUser = {
   email: values.customer_email,
   phone: values.customer_mobile,
 };
-localStorage.setItem("user", btoa(JSON.stringify(updatedUser)));
+localStorage.setItem("user", safeBtoa(JSON.stringify(updatedUser)));
 
 setEdit({
   customer_name: false,

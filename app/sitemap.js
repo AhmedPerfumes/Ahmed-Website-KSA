@@ -8,6 +8,8 @@
  * Revalidates every 7 days (ISR).
  */
 
+import { detectBlogLanguage } from "@/utlis/blogLanguage";
+
 const BASE_URL = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://ksa.ahmedalmaghribi.com";
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://adminksa.ahmedalmaghribi.com/public/";
 const LOCALES = ["ar", "en"];
@@ -70,6 +72,22 @@ function loc(path, lastMod) {
     });
 }
 
+/** Blog posts exist in one language only -> a single entry under that locale, no cross-language alternates */
+function blogLoc(path, lang, lastMod) {
+    const entry = {
+        url: `${BASE_URL}/${lang}${path}`,
+        alternates: {
+            languages: {
+                [lang === "ar" ? "ar-SA" : "en"]: `${BASE_URL}/${lang}${path}`,
+                "x-default": `${BASE_URL}/${lang}${path}`,
+            },
+        },
+    };
+    const d = lastMod ? new Date(lastMod) : null;
+    if (d && !isNaN(d.getTime())) entry.lastModified = d;
+    return entry;
+}
+
 /** Authenticated API fetch that forwards the required origin header */
 async function apiFetch(endpoint, body = {}) {
     const origin = BASE_URL;
@@ -98,7 +116,7 @@ const STATIC_PAGES = [
     { path: "/shop" },
     { path: "/sale" },
     { path: "/about", lastMod: "2026-06-01" },
-    {path:"/oud-roses-auric",lastMod:"2026-06-01",},
+    { path: "/oud-roses-auric", lastMod: "2026-06-01", },
     { path: "/contact", lastMod: "2026-06-01" },
     { path: "/store-locator", lastMod: "2026-06-01" },
     { path: "/shipping-and-delivery", lastMod: "2026-06-01" },
@@ -170,12 +188,19 @@ export default async function sitemap() {
 
     // 4. Live blog posts
     try {
-        const blogData = await apiFetch("blogs", {});
+        const blogData = await apiFetch("blogs", { "limit": "500", "page": "1" });
         const blogs = blogData?.data || blogData?.blogs || [];
         for (const blog of blogs) {
             const slug = blog.permalink?.key || slugify(blog.name);
             if (slug) {
-                addEntry(`/blog/${slug}`, blog.post_date || blog.created_at);
+                // Arabic posts -> /ar/blog/<slug>, English posts -> /en/blog/<slug>
+                const lang = detectBlogLanguage(blog);
+                if (!lang) continue; // can't tell the language -> leave out rather than guess
+                const path = `/blog/${slug}`;
+                const key = `${lang}:${path}`;
+                if (seenUrls.has(key)) continue;
+                seenUrls.add(key);
+                entries.push(blogLoc(path, lang, blog.post_date || blog.created_at));
             }
         }
     } catch (e) {

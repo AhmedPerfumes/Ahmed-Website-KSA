@@ -1,5 +1,6 @@
-// LOGIN & REGISTER MODULE
+﻿// LOGIN & REGISTER MODULE
 "use client";
+import { safeBtoa, safeAtob } from '@/lib/base64';
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -9,7 +10,7 @@ import { useUser } from "@/context/UserContext";
 export default function LoginRegister() {
     const locale = useLocale();
     const t = useTranslations("Account");
-    // Backend messages are English-only — on Arabic pages show our own translated message
+    // Backend messages are English-only â€” on Arabic pages show our own translated message
     const srv = (msg, key) => (locale === "ar" || !msg ? t(key) : msg);
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -144,7 +145,7 @@ export default function LoginRegister() {
                 // // If verification is successful, log the user in
                 // setSuccess("Account created and verified successfully. Redirecting...");
                 // localStorage.setItem("token", verifyData.access_token);
-                // localStorage.setItem("user", btoa(JSON.stringify(verifyData.data)));
+                // localStorage.setItem("user", safeBtoa(JSON.stringify(verifyData.data)));
                 // setTimeout(
                 //     () =>
                 //         (window.location.href = `/${locale}/account_dashboard`),
@@ -190,7 +191,7 @@ export default function LoginRegister() {
             } else {
                 setSuccess(t("accountVerified"));
                 localStorage.setItem("token", data.access_token);
-                localStorage.setItem("user", btoa(JSON.stringify(data.data)));
+                localStorage.setItem("user", safeBtoa(JSON.stringify(data.data)));
                 // setTimeout(
                 //     () =>
                 //         (window.location.href = `/${locale}/account_dashboard`),
@@ -243,12 +244,12 @@ export default function LoginRegister() {
                 setSuccess(srv(data.message, "loginSuccess"));
                 setError(null);
                 localStorage.setItem("token", data.access_token);
-                localStorage.setItem("user", btoa(JSON.stringify(data.data)));
+                localStorage.setItem("user", safeBtoa(JSON.stringify(data.data)));
 
                 const defaultAddr = data?.data?.addresses?.find((addr) => addr.is_default);
 
                 if (defaultAddr) {
-                    localStorage.setItem("address", btoa(JSON.stringify({ id: defaultAddr.id, name: defaultAddr.name, email: defaultAddr.email, phone: defaultAddr.phone, state: defaultAddr.state, city: defaultAddr.city, address: defaultAddr.address, customer_id: defaultAddr.customer_id, short_national_address: defaultAddr.short_national_address, is_default: 1, })));
+                    localStorage.setItem("address", safeBtoa(JSON.stringify({ id: defaultAddr.id, name: defaultAddr.name, email: defaultAddr.email, phone: defaultAddr.phone, state: defaultAddr.state, city: defaultAddr.city, address: defaultAddr.address, customer_id: defaultAddr.customer_id, short_national_address: defaultAddr.short_national_address, is_default: 1, })));
                 }
                 setIsLoggedIn(true);
                 // setTimeout(() => (window.location.href = "/"), 1000);

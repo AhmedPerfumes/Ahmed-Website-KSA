@@ -1,4 +1,5 @@
 "use client";
+import { safeBtoa, safeAtob } from '@/lib/base64';
 
 import { useContextElement } from "@/context/Context";
 import { useUser } from "@/context/UserContext";
@@ -229,7 +230,7 @@ export default function Checkout() {
     let customerId = null;
     const userStr = localStorage.getItem('user');
     if (userStr) {
-      const u = JSON.parse(atob(userStr));
+      const u = JSON.parse(safeAtob(userStr));
       customerId = u.id;
       email = u.email || ''; mobile = u.phone || u.mobile || '';
       const parts = (u.name || '').split(' ');
@@ -260,7 +261,7 @@ export default function Checkout() {
         .then(data => {
           const stored = localStorage.getItem('address');
           let defaultId = null;
-          if (stored) { try { defaultId = JSON.parse(atob(stored)).id; } catch { } }
+          if (stored) { try { defaultId = JSON.parse(safeAtob(stored)).id; } catch { } }
           const base = { id: -1, ...defaultInfo, area: '', building: '', building_name: '', province: '', short_national_address: '', isDefault: false };
           if (data.addresses && data.addresses.length) {
             const parsed = data.addresses.map(a => ({
@@ -622,7 +623,7 @@ export default function Checkout() {
     try {
       const token = localStorage.getItem('token');
       const userRaw = localStorage.getItem('user');
-      const cid = userRaw ? JSON.parse(atob(userRaw)).id : null;
+      const cid = userRaw ? JSON.parse(safeAtob(userRaw)).id : null;
       if (cid) {
         const resp = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/customerAddressUpdate`, {
           method: 'POST', headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
@@ -671,7 +672,7 @@ export default function Checkout() {
 
   const applyCoupon = async e => {
     e.preventDefault();
-    const user = isLoggedIn ? JSON.parse(atob(localStorage.getItem('user'))) : null;
+    const user = isLoggedIn ? JSON.parse(safeAtob(localStorage.getItem('user'))) : null;
     if (!couponCode.trim()) { setCouponError(tc('couponRequired')); return; }
     // OTP disabled — guests can apply coupons without mobile OTP verification
     // if (!isOTPVerified && !isLoggedIn) { setCouponError(tc('verifyMobileFirst')); return; }
@@ -713,6 +714,8 @@ export default function Checkout() {
             product_id: item.product_id,
             product_name: item.product_name,
             quantity: paidQty,
+            product_qty: item.product_qty ?? null,
+            ...(item.added_at ? { added_at: item.added_at } : {}),
             category_name: item.category_name,
             subcategory_name: item.subcategory_name,
             collection_name: item.collection_name || null,
@@ -730,6 +733,8 @@ export default function Checkout() {
           product_id: item.product_id,
           product_name: item.product_name,
           quantity: item.bogo_free_qty,
+          product_qty: item.product_qty ?? null,
+          ...(item.added_at ? { added_at: item.added_at } : {}),
           category_name: item.category_name,
           subcategory_name: item.subcategory_name,
           collection_name: item.collection_name || null,
@@ -745,6 +750,8 @@ export default function Checkout() {
           product_id: item.product_id,
           product_name: item.product_name,
           quantity: item.quantity,
+          product_qty: item.product_qty ?? null,
+          ...(item.added_at ? { added_at: item.added_at } : {}),
           category_name: item.category_name,
           subcategory_name: item.subcategory_name,
           collection_name: item.collection_name || null,
@@ -780,7 +787,7 @@ export default function Checkout() {
     if (isLoggedIn && typeof window !== 'undefined') {
       try {
         const raw = localStorage.getItem('user');
-        if (raw) userJson = JSON.parse(atob(raw));
+        if (raw) userJson = JSON.parse(safeAtob(raw));
       } catch (e) {
         console.error('Failed to parse user session in buildOrderPayload', e);
       }

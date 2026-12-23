@@ -1,4 +1,5 @@
 "use client";
+import { safeBtoa, safeAtob } from '@/lib/base64';
 import Link from "next/link";
 import CartLength from "./components/CartLength";
 import Nav from "./components/Nav";
@@ -845,7 +846,7 @@ export default function Header14() {
 
         let user = null;
         try {
-            user = JSON.parse(atob(rawUser));
+            user = JSON.parse(safeAtob(rawUser));
         } catch (err) {
             console.error("Failed to decode user from localStorage", err);
             return setCheckingAuth(false);

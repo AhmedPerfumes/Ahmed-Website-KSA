@@ -57,7 +57,7 @@ export default function BlogDetails({ blog, locale: propLocale }) {
     <>
       <section className="blog-page blog-single container">
         <div className="mw-930">
-          <h2 className="page-title">{blogTitle}</h2>
+          <h1 className="page-title">{blogTitle}</h1>
           <div className="blog-single__item-meta">
             <span className="blog-single__item-meta__date">{blogDate}</span>
             {blog.category_name && (

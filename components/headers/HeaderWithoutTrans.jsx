@@ -146,7 +146,7 @@ export default function Header14() {
                   className="animate animate_fade animate_btt animate_delay-5 lh-2rem text-white"
                 >
                   {isFreeShippingPromoActive() && elm.description.includes("SAR 300")
-                    ? "Free Shipping on all orders until Dec 5"
+                    ? "Free Shipping on all orders until Dec 31"
                     : elm.description.replace("SAR 300", `SAR ${freeShippingThreshold}`).split(" ").slice(0, 13).join(" ")}
                 </Link>
               </div>

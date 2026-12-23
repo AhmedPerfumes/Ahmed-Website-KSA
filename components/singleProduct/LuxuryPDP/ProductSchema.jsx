@@ -1,3 +1,4 @@
+import he from "he";
 /**
  * ProductSchema — JSON-LD Structured Data
  *
@@ -51,7 +52,7 @@ const ProductSchema = ({ product, canonicalUrl, reviews = [] }) => {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.product_name,
+    name: he.decode(product.product_name),
     image: imageUrls,
     description:
       (product.description || "").replace(/<\/?[^>]+(>|$)/g, "").trim() ||
