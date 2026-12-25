@@ -6,6 +6,7 @@ import React from "react";
 
 import { buildPageMetadata } from "@/utlis/seoHelper";
 
+<<<<<<< HEAD
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
   const locale = resolvedParams?.locale || "en";
@@ -25,6 +26,47 @@ export async function generateMetadata({ params }) {
     description,
   });
 }
+=======
+// export const metadata = {
+//   title: "Buy Best Perfumes Online | Ahmed Al Maghribi Perfumes",
+//   description: "Buy Best Perfumes Online Ahmed Al Maghribi Perfumes.",
+//   icons: {
+//       icon: "/assets/images/ahmed-favicon.png",
+//   },
+// };
+
+export async function generateMetadata({ params }) {
+  const { locale } = params;
+
+  const baseUrl = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://ksa.ahmedalmaghribi.com";
+
+  const canonicalUrl = `${baseUrl}/${locale}/blog`;
+
+  return {
+    metadataBase: new URL(baseUrl),
+
+    title: "Blogs | Buy Best Perfumes Online | Ahmed Al Maghribi Perfumes",
+
+    description:
+      "Buy Best Perfumes Online Ahmed Al Maghribi Perfumes.",
+
+    icons: {
+      icon: "/assets/images/ahmed-favicon.png",
+    },
+
+    alternates: {
+      canonical: canonicalUrl,
+
+      languages: {
+        en: `${baseUrl}/en/blog`,
+        ar: `${baseUrl}/ar/blog`,
+        "x-default": `${baseUrl}/en/blog`,
+      },
+    },
+  };
+}
+
+>>>>>>> saad
 export default function BlogPage1() {
   return (
     <>

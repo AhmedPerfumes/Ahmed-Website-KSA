@@ -106,6 +106,7 @@ function CardCTA({ elm, elmWithDiscount, img0, name, isArabic }) {
     }
 
     return (
+<<<<<<< HEAD
         <div className="ifs-cta ifs-cta--stepper" role="group" aria-label={isArabic ? "تعديل الكمية" : "Update quantity"}>
             <button
                 className="ifs-cta__btn"
@@ -117,6 +118,182 @@ function CardCTA({ elm, elmWithDiscount, img0, name, isArabic }) {
                     /* Trash icon when qty = 1 (next decrease removes) */
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>
+=======
+        <section className="products-carousel container my-4">
+            <h2 className="h3 text-uppercase mb-4 pb-xl-2 mb-xl-4 mt-4">
+                {tp.rich("discoverMore", {
+                    familyName: he.decode(product?.product_family),
+                    // Tell the component how to render the <bold> tag
+                    bold: (chunks) => <strong>{chunks}</strong>,
+                })}
+            </h2>
+
+            <div id="item_family_products" className="position-relative">
+                <Swiper
+                    {...swiperOptions}
+                    className="swiper-container js-swiper-slider"
+                    data-settings=""
+                >
+                    {itemFamilyProds &&
+                        itemFamilyProds.map((elm, i) => (
+                            <SwiperSlide
+                                key={i}
+                                className="swiper-slide product-card"
+                            >
+                                <div className="pc__img-wrapper">
+                                    <Link
+                                        href={`/${locale}/shop/${removeSpecialCharactersAndAmp(
+                                            elm.category_name
+                                        )
+                                            .split(" ")
+                                            .join("-")
+                                            .toLowerCase()}/${isSubcategory(
+                                            elm.category_name
+                                                .split(" ")
+                                                .join("-")
+                                                .toLowerCase(),
+                                            elm.subcategory
+                                        )}/${removeSpecialCharactersAndAmp(
+                                            elm.product_name
+                                        )
+                                            .split(" ")
+                                            .join("-")
+                                            .toLowerCase()}`}
+                                    >
+                                        {elm?.images &&
+                                            Array.isArray(elm.images) && (
+                                                <>
+                                                    {elm.images[0] && (
+                                                        <Image
+                                                            loading="lazy"
+                                                            src={`${process.env.NEXT_PUBLIC_API_URL}storage/${elm.images[0]}`}
+                                                            width="330"
+                                                            height="400"
+                                                            alt="img"
+                                                            className="pc__img"
+                                                        />
+                                                    )}
+                                                    {elm.images[1] && (
+                                                        <Image
+                                                            loading="lazy"
+                                                            src={`${process.env.NEXT_PUBLIC_API_URL}storage/${elm.images[1]}`}
+                                                            width="330"
+                                                            height="400"
+                                                            alt="img"
+                                                            className="pc__img pc__img-second"
+                                                        />
+                                                    )}
+                                                </>
+                                            )}
+                                    </Link>
+                                    {elm?.label_name && (
+                                        <div
+                                            style={{
+                                                backgroundColor:
+                                                    elm.label_color,
+                                            }}
+                                            className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
+                                        >
+                                            {elm?.label_name}
+                                        </div>
+                                    )}
+                                    {elm.product_qty <= 0 ? (
+                                        <div
+                                            style={{
+                                                backgroundColor: "#dc3545",
+                                            }}
+                                            className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
+                                        >
+                                            Out Of Stock
+                                        </div>
+                                    ) : (
+                                        elm.discount && (
+                                            <div
+                                                style={{
+                                                    backgroundColor: "#198754",
+                                                }}
+                                                className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
+                                            >
+                                                {elm.discount.discount_type === "amount"
+                                                    ? "Sale"
+                                                    : `Sale ${elm.discount.value}%`}
+                                            </div>
+                                        )
+                                    )}
+                                    {isAddedToCartProducts(elm?.product_id)
+                                        ? elm.product_qty > 0 && (
+                                              <button
+                                                  className="pc__atc btn anim_appear-bottom btn position-absolute border-0 text-uppercase fw-medium js-add-cart js-open-aside"
+                                                  title="Already Added"
+                                              >
+                                                  Already Added
+                                              </button>
+                                          )
+                                        : elm.product_qty > 0 && (
+                                              <button
+                                                  className="pc__atc btn anim_appear-bottom btn position-absolute border-0 text-uppercase fw-medium js-add-cart js-open-aside"
+                                                  onClick={() =>
+                                                      addProductToCart({
+                                                          ...elm,
+                                                          category_name:
+                                                              elm.category_name,
+                                                          subcategory_name:
+                                                              elm.subcategory
+                                                                  .subcategory_name,
+                                                      })
+                                                  }
+                                                  title="Add to Cart"
+                                              >
+                                                  Add To Cart
+                                              </button>
+                                          )}
+                                </div>
+
+                                <div className="pc__info position-relative">
+                                    <p className="pc__category">
+                                        {t(elm.category_name)}
+                                    </p>
+                                    <h6 className="pc__title">
+                                        <Link
+                                            href={`/${locale}/shop/${removeSpecialCharactersAndAmp(
+                                                elm.category_name
+                                            )
+                                                .split(" ")
+                                                .join("-")
+                                                .toLowerCase()}/${isSubcategory(
+                                                elm.category_name
+                                                    .split(" ")
+                                                    .join("-")
+                                                    .toLowerCase(),
+                                                elm.subcategory
+                                            )}/${removeSpecialCharactersAndAmp(
+                                                elm.product_name
+                                            )
+                                                .split(" ")
+                                                .join("-")
+                                                .toLowerCase()}`}
+                                        >
+                                            {elm?.product_name &&
+                                                t(he.decode(elm?.product_name))}
+                                        </Link>
+                                    </h6>
+                                    <div className="product-card__price d-flex">
+                                        {renderPrice(elm, currency)}
+                                    </div>
+                                </div>
+                            </SwiperSlide>
+                        ))}
+                </Swiper>
+
+                <div className="cursor-pointer products-carousel__prev ssp-family position-absolute top-50 d-flex align-items-center justify-content-center">
+                    <svg
+                        width="25"
+                        height="25"
+                        viewBox="0 0 25 25"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <use href="#icon_prev_md" />
+>>>>>>> saad
                     </svg>
                 ) : "−"}
             </button>

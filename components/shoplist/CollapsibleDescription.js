@@ -52,7 +52,11 @@ export default function CollapsibleDescription({ description, title: customTitle
                         {title} {expanded ? <KeyboardArrowUp sx={{ fontSize: "0.95rem" }} /> : <KeyboardArrowDown sx={{ fontSize: "0.95rem" }} />}
                     </Typography>
 
+<<<<<<< HEAD
                     <Collapse in={expanded}>
+=======
+                   <Collapse in={expanded}>
+>>>>>>> saad
                         <Box 
                             sx={{ 
                                 mt: 2,

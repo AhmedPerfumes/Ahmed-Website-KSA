@@ -217,9 +217,11 @@ export default function Style2({ category, subcategory, products: initialProduct
                           {t("Out Of Stock")}
                         </div>
                       ) : (
-                       elm.discount && elm. discount.discount_type == 'percent' && (
+                       elm.discount && (
                           <div style={{ backgroundColor: '#198754' }} className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2">
-                            Sale {elm.discount.value}%
+                            {elm.discount.discount_type === "amount"
+                              ? "Sale"
+                              : `Sale ${elm.discount.value}%`}
                           </div>
                         )
                       )}
@@ -307,7 +309,7 @@ export default function Style2({ category, subcategory, products: initialProduct
                           {t("Add To Cart")}
                         </button>
                       )}
-                  <button
+                  {/* <button
                     className="btn btn-primary flex-grow-1 fs-base ps-0 pe-3 pe-xxl-4 border-0 text-uppercase fw-medium js-quick-view"
                     data-bs-toggle="modal"
                     data-bs-target="#quickView"
@@ -315,7 +317,7 @@ export default function Style2({ category, subcategory, products: initialProduct
                     onClick={() => addProductToQuickView({...elm, category_name: capitalizeEachWord(category.split('-').join(' ')), subcategory_name: capitalizeEachWord(subcat.split('-').join(' '))})}
                   >
                     {t("Quick View")}
-                  </button>
+                  </button> */}
                 </div>
               ) : null}
               {/* {i != 1 ? (

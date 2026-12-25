@@ -215,8 +215,25 @@ export default function RelatedSlider({ relatedProds }) {
                     )}
                   </Link>
                   {elm?.label_name && (
+<<<<<<< HEAD
                     <div style={{ backgroundColor: elm.label_color }} className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2">
                       { isAr ? (elm?.label_name_ar || (t.has && t.has(elm?.label_name) ? t(elm.label_name) : elm?.label_name)) : elm?.label_name }
+=======
+                  <div style={{ backgroundColor: elm.label_color }} className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2">
+                    { elm?.label_name }
+                  </div>
+                )}
+                {elm.product_qty <= 0 ? (
+                  <div style={{ backgroundColor: '#dc3545' }} className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2">
+                    Out Of Stock
+                  </div>
+                ) : (
+                    elm.discount && (
+                    <div style={{ backgroundColor: '#198754' }} className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2">
+                      {elm.discount.discount_type === "amount"
+                        ? "Sale"
+                        : `Sale ${elm.discount.value}%`}
+>>>>>>> saad
                     </div>
                   )}
                   {elm.product_qty <= 0 ? (

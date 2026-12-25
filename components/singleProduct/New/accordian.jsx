@@ -403,9 +403,13 @@ const ProductAccordion = ({ product, hideFragranceProfile = false }) => {
     const deliveryInfoData = [
         {
             head: t("delivery.shipping"),
+<<<<<<< HEAD
             text: isFreeShippingPromoActive()
                 ? t("delivery.shippingPromoText")
                 : t("delivery.shippingText", { price: Number(shippingServiceCharges?.[3]?.price) || 300 }),
+=======
+            text: t("delivery.shippingText", {price: locale === "ar" ? "٣٠٠" : "300" }),
+>>>>>>> saad
             icon: "/assets/svg/package.svg",
         },
         {

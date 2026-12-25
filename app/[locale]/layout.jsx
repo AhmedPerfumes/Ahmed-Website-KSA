@@ -31,11 +31,17 @@ import { routing } from "@/i18n/routing";
 import { FacebookPixelEvents } from "@/components/Metapixel";
 import AhmedTrackerComponent from "@/components/common/AhmedTracker";
 import { ToastContainer } from 'react-toastify';
+<<<<<<< HEAD
 import { Toaster } from 'react-hot-toast';
 import { ShopFilterProvider } from "@/context/ShopFilterContext";
 import DeferredCSS from "@/components/common/DeferredCSS";
 import ExitIntentPopup from "@/components/common/ExitIntentPopup";
 import IntlProviderClient from "./IntlProviderClient";
+=======
+import 'react-toastify/dist/ReactToastify.css';
+import IntlProviderClient from "./IntlProviderClient";
+
+>>>>>>> saad
 const baseUrl = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://ksa.ahmedalmaghribi.com";
 export async function generateMetadata({ params: { locale } }) {
   const isAr = locale === "ar";
@@ -433,6 +439,7 @@ export default async function LocaleLayout({ children, params: { locale } }) {
                     style={{ display: "none", visibility: "hidden" }}
                 />
             </noscript>
+<<<<<<< HEAD
             <noscript>
                 <iframe
                     src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID_SECONDARY}`}
@@ -442,6 +449,9 @@ export default async function LocaleLayout({ children, params: { locale } }) {
                 />
             </noscript>
                <IntlProviderClient locale={locale} messages={messages}>
+=======
+                <IntlProviderClient locale={locale} messages={messages}>
+>>>>>>> saad
                     <Svgs />
                     <DeferredCSS />
                             <MenuProvider>

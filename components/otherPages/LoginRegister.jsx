@@ -244,6 +244,7 @@ export default function LoginRegister() {
                 setSuccess(srv(data.message, "loginSuccess"));
                 setError(null);
                 localStorage.setItem("token", data.access_token);
+<<<<<<< HEAD
                 localStorage.setItem("user", safeBtoa(JSON.stringify(data.data)));
 
                 const defaultAddr = data?.data?.addresses?.find((addr) => addr.is_default);
@@ -251,6 +252,10 @@ export default function LoginRegister() {
                 if (defaultAddr) {
                     localStorage.setItem("address", safeBtoa(JSON.stringify({ id: defaultAddr.id, name: defaultAddr.name, email: defaultAddr.email, phone: defaultAddr.phone, state: defaultAddr.state, city: defaultAddr.city, address: defaultAddr.address, customer_id: defaultAddr.customer_id, short_national_address: defaultAddr.short_national_address, is_default: 1, })));
                 }
+=======
+                localStorage.setItem("user", btoa(JSON.stringify(data.data)));
+                localStorage.removeItem("address");
+>>>>>>> saad
                 setIsLoggedIn(true);
                 // setTimeout(() => (window.location.href = "/"), 1000);
                 router.push(getRedirect() || `/${locale}`);

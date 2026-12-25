@@ -209,7 +209,12 @@ export default function MyDetails() {
         setSaveLoading(false);
         localStorage.removeItem('token');
         localStorage.removeItem('user');
+<<<<<<< HEAD
         window.location.href = `/${locale}/login_register`;
+=======
+        localStorage.removeItem('address');
+        window.location.href = '/login_register';
+>>>>>>> saad
       }
     }
   setError(t("dataExists"));
