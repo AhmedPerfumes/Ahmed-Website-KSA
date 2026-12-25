@@ -62,15 +62,15 @@ export default function Checkout() {
   const [fieldErrors, setFieldErrors] = useState({});
   // Logged-in accounts registered with a single-word name have no last name — show name inputs for them
   const [needsName, setNeedsName] = useState(false);
-  // Card (mada / Apple Pay) pre-selected — the most used method in KSA; one less tap
-  const [selectedOption, setSelectedOption] = useState("paytabs");
+  // Payment starts unselected so the customer explicitly picks a method
+  const [selectedOption, setSelectedOption] = useState("");
   // Direct Apple Pay: is the option offered (server-eligible + device supports it), and the slot for its button
   const [applePayAvailable, setApplePayAvailable] = useState(false);
   const [applePaySlot, setApplePaySlot] = useState(null);
   const [applePayStickySlot, setApplePayStickySlot] = useState(null);
   useEffect(() => {
-    // Apple Pay became unavailable (e.g. logout) while selected → fall back to the card option
-    if (!applePayAvailable && selectedOption === 'applepay') setSelectedOption('paytabs');
+    // Apple Pay became unavailable (e.g. logout) while selected → clear selection
+    if (!applePayAvailable && selectedOption === 'applepay') setSelectedOption('');
   }, [applePayAvailable, selectedOption]);
   const [createAccount, setCreateAccount] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
