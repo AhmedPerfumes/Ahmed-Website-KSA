@@ -817,10 +817,14 @@ $gold-gradient-hover: linear-gradient(135deg, darken($gold-light, 6%) 0%, darken
   gap: 0.65rem;
   background: #fff;
   position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
 
-  &:hover {
-    border-color: $gold-light;
-    background: $gold-bg;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(.cc-payment-card--selected) {
+      border-color: $gold-light;
+      background: $gold-bg;
+    }
   }
 
   &.cc-payment-card--selected {
@@ -2638,6 +2642,14 @@ $gold-gradient-hover: linear-gradient(135deg, darken($gold-light, 6%) 0%, darken
   .cc-payment-card__widget {
     font-size: 0.72rem;
     color: #777;
+    align-self: flex-start;
+    background: transparent;
+    mix-blend-mode: multiply;
+
+    tamara-widget {
+      display: inline-block;
+      background: transparent !important;
+    }
   }
 }
 
