@@ -433,7 +433,7 @@ export default function PremiumProductGrid({ subCategories, products, categoryLa
             onChange={(e) => handleSort(e.target.value)}
           >
             {sortingOptions.map((o) => (
-              <option key={o.value} value={o.value}>{o.label}</option>
+              <option key={o.value} value={o.value}>{t(o.label)}</option>
             ))}
           </select>
         </div>

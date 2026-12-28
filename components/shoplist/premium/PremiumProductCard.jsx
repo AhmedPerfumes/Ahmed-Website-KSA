@@ -166,8 +166,8 @@ export default function PremiumProductCard({
   const hasBogo = !hasDisc && !!activeBogo;
   const bogoText = hasBogo
     ? (locale === "ar"
-        ? (activeBogo.badge_text_ar || activeBogo.bogo_deal_ar || "اشتري 1 واحصل على 1 مجاناً")
-        : (activeBogo.badge_text || activeBogo.bogo_deal || "BUY 1 GET 1 FREE"))
+      ? (activeBogo.badge_text_ar || activeBogo.bogo_deal_ar || "اشتري 1 واحصل على 1 مجاناً")
+      : (activeBogo.badge_text || activeBogo.bogo_deal || "BUY 1 GET 1 FREE"))
     : "";
 
   /* ─── Add to Cart ────────────────────────────────────────── */
@@ -257,7 +257,9 @@ export default function PremiumProductCard({
                 className="pc-badge pc-badge--label"
                 style={elm.label_color ? { background: elm.label_color } : undefined}
               >
-                {elm.label_name}
+                {locale === "ar"
+                  ? (elm.label_name_ar || ({ hot: "رائج", new: "جديد", sale: "تخفيض", bestseller: "الأكثر مبيعاً" }[String(elm.label_name).trim().toLowerCase()]) || elm.label_name)
+                  : elm.label_name}
               </span>
             )}
             {hasDisc && !isOOS && (
@@ -311,9 +313,9 @@ export default function PremiumProductCard({
 
         {/* Name + Price */}
         <div className="pc-card__body">
-          <h3 className="pc-card__name" itemProp="name">
+          <h2 className="pc-card__name" itemProp="name">
             {displayName}
-          </h3>
+          </h2>
 
           <div
             className="pc-card__price"

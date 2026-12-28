@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 
 const VideoPlayer = ({ src, section }) => {
+    const t = useTranslations();
     const videoRef = useRef(null);
 
     const [isInView, setIsInView] = useState(false);
@@ -51,13 +53,13 @@ const VideoPlayer = ({ src, section }) => {
             loop
             className={
                 section === 'hundred' ? "w-100" :
-                section === 'popup' ? "w-75" :
-                section === 'sm_popup' ? "w-50" :
-                "w-75" // Default class
+                    section === 'popup' ? "w-75" :
+                        section === 'sm_popup' ? "w-50" :
+                            "w-75" // Default class
             }
         >
             <source src={src} type="video/mp4" />
-            Your browser does not support the video tag.
+            {t("Your browser does not support the video tag.")}
         </video>
     );
 };

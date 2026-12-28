@@ -71,7 +71,7 @@ export default function ContactForm() {
         <div className="col-lg-6 mx-auto">
           <div className="card shadow border-0">
             <div className="card-body p-5">
-              <h4 className="pb-3 text-center">Drop Us a Line</h4>
+              <h1 className="pb-3 text-center">Drop Us a Line</h1>
               <p className="fs-6 text-muted text-center">
                 Fill out the form below, and we’ll get back to you as soon as we
                 can.

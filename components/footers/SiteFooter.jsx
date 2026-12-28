@@ -30,13 +30,13 @@ const SOCIAL_LABELS = { facebook: "Facebook", instagram: "Instagram", youtube: "
 function Column({ id, title, open, onToggle, children }) {
   return (
     <div className={`sf-col${open ? " is-open" : ""}`}>
-      <h2 className="sf-col__title">
+      <h3 className="sf-col__title">
         <button type="button" className="sf-col__toggle" aria-expanded={open} aria-controls={`sf-${id}`} onClick={onToggle}>
           <span>{title}</span>
           <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
         <span className="sf-col__heading">{title}</span>
-      </h2>
+      </h3>
       <ul id={`sf-${id}`} className="sf-col__list">{children}</ul>
     </div>
   );
@@ -114,7 +114,7 @@ export default function SiteFooter() {
       {/* 2 ── Brand + link columns */}
       <div className="sf-wrap sf-main">
         <div className="sf-brand">
-          <Link href={L("")} className="sf-brand__logo" aria-label={t("home")}>
+          <Link href={`/${locale}`} className="sf-brand__logo" aria-label={t("home")}>
             <Image src="/assets/images/about/AhmedLogo.png" width={92} height={92} alt="Ahmed Al Maghribi" />
           </Link>
           <address className="sf-brand__address">

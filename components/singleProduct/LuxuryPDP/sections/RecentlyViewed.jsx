@@ -200,9 +200,9 @@ const RecentlyViewed = ({ product, category, subcategory }) => {
                 {/* Card info */}
                 <div className="pc__info position-relative">
                   {/* <p className="pc__category">{locale === "ar" ? "" : "Recently Viewed"}</p> */}
-                  <h6 className="pc__title">
+                  <h3 className="pc__title">
                     <Link href={href}>{he.decode(displayName || "")}</Link>
-                  </h6>
+                  </h3>
 
                   {/* Price — uses the official Saudi Riyal symbol, no "SAR" text */}
                   <div className="product-card__price d-flex align-items-baseline" style={{ gap: "6px", flexWrap: "wrap" }}>

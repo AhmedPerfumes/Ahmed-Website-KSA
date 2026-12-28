@@ -35,7 +35,7 @@ export default function ContactPage() {
     
 
         <section className="google-map mb-5">
-          <h2 className="d-none">Contact US</h2>
+          {/* <h2 className="d-none">Contact US</h2> */}
         </section>
       </main>
       <div className="mb-5 pb-xl-5"></div>

@@ -1,4 +1,6 @@
 import Footer14 from "@/components/footers/Footer14";
+import JsonLd from "@/components/common/JsonLd";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/utlis/schemaHelpers";
 import PremiumCategoryHero from "@/components/shoplist/premium/PremiumCategoryHero";
 import PremiumProductGrid from "@/components/shoplist/premium/PremiumProductGrid";
 import React from "react";
@@ -268,6 +270,17 @@ const ShopPage8 = async ({ params }) => {
           />
         )}
 
+        <JsonLd
+          data={[
+            buildBreadcrumbSchema([
+              { name: locale === "ar" ? "الرئيسية" : "Home", url: `${baseUrl}/${locale}` },
+              { name: locale === "ar" ? "المتجر" : "Shop", url: `${baseUrl}/${locale}/shop` },
+              { name: locale === "ar" ? categoryLabelAr : categoryLabel, url: `${baseUrl}/${locale}/product-category/${category}` },
+              { name: locale === "ar" ? subcategoryLabelAr : subcategoryLabel },
+            ]),
+            buildFaqSchema(activeDescription, data.faqs),
+          ]}
+        />
         <QuickView />
 
         <main>

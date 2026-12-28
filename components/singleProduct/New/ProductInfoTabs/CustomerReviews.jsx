@@ -208,7 +208,7 @@ const ReviewList = ({ reviews, loading, t, locale }) => {
             {reviews.map((review) => (
                 <div key={review.id} className={`row py-3 border-top ${styles.borderDarkSubtle}`}>
                     <div className={`col-md-3 mb-2 mb-md-0 ${styles.reviewerCol}`}>
-                        <h6 className={styles.reviewerName}>{review.customer_name}</h6>
+                        <p className={styles.reviewerName}>{review.customer_name}</p>
                         <div className={styles.reviewerMeta}>
                             <span className={styles.verifiedText}>
                                 <span className={styles.checkIcon}>✓</span> {locale === 'ar' ? 'مشتري معتمد' : 'Verified Buyer'}
@@ -216,22 +216,26 @@ const ReviewList = ({ reviews, loading, t, locale }) => {
                         </div>
                     </div>
                     <div className="col-md-9">
-                            <div className="d-flex justify-content-between align-items-start mb-2">
-                                <div className="d-flex align-items-center" style={{ gap: '8px' }}>
-                                    <StarRating rating={review.star} size="0.9rem" />
-                                    <span className={`font-weight-bold small text-uppercase ${styles.reviewLabel}`}>
-                                        {review.star === 5 ? 'Excellent' : review.star >= 4 ? 'Very Good' : review.star >= 3 ? 'Good' : 'Review'}
-                                    </span>
-                                </div>
-                                <small style={{ color: '#999', fontFamily: "inherit", fontSize: '0.75rem' }}>
-                                    {hasMounted ? new Date(review.created_at).toLocaleDateString() : ''}
-                                </small>
+                        <div className="d-flex justify-content-between align-items-start mb-2">
+                            <div className="d-flex align-items-center" style={{ gap: '8px' }}>
+                                <StarRating rating={review.star} size="0.9rem" />
+                                <span className={`font-weight-bold small text-uppercase ${styles.reviewLabel}`}>
+                                    {locale === 'en'
+                                        ? (review.star === 5 ? 'Excellent' : review.star >= 4 ? 'Very Good' : review.star >= 3 ? 'Good' : 'Review')
+                                        : locale === 'ar'
+                                            ? (review.star === 5 ? 'ممتاز' : review.star >= 4 ? 'جيد جداً' : review.star >= 3 ? 'جيد' : 'تقييم')
+                                            : 'Review'}
+                                </span>
                             </div>
-                            <p style={{ lineHeight: '1.7', opacity: 0.88, fontFamily: "inherit", fontSize: '0.88rem', color: '#333', margin: 0 }}>
-                                {review.comment}
-                            </p>
+                            <small style={{ color: '#999', fontFamily: "inherit", fontSize: '0.75rem' }}>
+                                {hasMounted ? new Date(review.created_at).toLocaleDateString() : ''}
+                            </small>
                         </div>
+                        <p style={{ lineHeight: '1.7', opacity: 0.88, fontFamily: "inherit", fontSize: '0.88rem', color: '#333', margin: 0 }}>
+                            {review.comment}
+                        </p>
                     </div>
+                </div>
             ))}
         </div>
     );

@@ -1,4 +1,6 @@
 import Footer14 from "@/components/footers/Footer14";
+import JsonLd from "@/components/common/JsonLd";
+import { buildBreadcrumbSchema, slugToLabel, CATEGORY_LABELS_AR, SUBCATEGORY_LABELS_AR, SITE_URL } from "@/utlis/schemaHelpers";
 
 import RelatedSlider from "@/components/singleProduct/RelatedSlider";
 import SingleProduct11 from "@/components/singleProduct/SingleProduct11";
@@ -391,6 +393,21 @@ const ProductDetailsPage16 = async ({ params }) => {
           />
         </Head>
         {/* Product JSON-LD is rendered once by LuxuryPDP/ProductSchema */}
+        <JsonLd
+          data={buildBreadcrumbSchema([
+            { name: locale === "ar" ? "الرئيسية" : "Home", url: `${SITE_URL()}/${locale}` },
+            { name: locale === "ar" ? "المتجر" : "Shop", url: `${SITE_URL()}/${locale}/shop` },
+            {
+              name: locale === "ar" ? (CATEGORY_LABELS_AR[categoryName] || slugToLabel(categoryName)) : slugToLabel(categoryName),
+              url: `${SITE_URL()}/${locale}/product-category/${categoryName}`,
+            },
+            {
+              name: locale === "ar" ? (SUBCATEGORY_LABELS_AR[subCategoryName] || slugToLabel(subCategoryName)) : slugToLabel(subCategoryName),
+              url: `${SITE_URL()}/${locale}/product-category/${categoryName}/${subCategoryName}`,
+            },
+            { name: he.decode(String((locale === "ar" && data.product_name_ar?.trim()) || data.product_name || "")) },
+          ])}
+        />
         <main>
           <div className="mb-md-1 pb-md-3"></div>
           <SingleProduct11 category={ categoryName } subcategory={ subCategoryName } product={ data } initialReviews={ initialReviews } />

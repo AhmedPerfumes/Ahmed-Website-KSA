@@ -16,7 +16,7 @@ import React, {
   useCallback,
   useMemo,
 } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { sortingOptions } from "@/data/products/productCategories";
 import PremiumProductCard from "./PremiumProductCard";
 import PremiumBreadcrumb from "./PremiumBreadcrumb";
@@ -102,6 +102,7 @@ const SCROLL_OFFSET = 800;
 
 export default function PremiumShopGrid({ search }) {
   const locale = useLocale();
+  const t = useTranslations();
 
   /* Fetch state — we load ALL products in one request so sort/filter is accurate */
   const [allProducts,  setAllProducts]  = useState([]);
@@ -335,7 +336,7 @@ export default function PremiumShopGrid({ search }) {
           </span>
 
           <select className="pc-sort-select" aria-label="Sort products" value={sortOpt} onChange={(e) => handleSort(e.target.value)}>
-            {sortingOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+            {sortingOptions.map((o) => <option key={o.value} value={o.value}>{t(o.label)}</option>)}
           </select>
         </div>
       </div>

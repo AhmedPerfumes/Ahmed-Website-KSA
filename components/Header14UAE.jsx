@@ -420,7 +420,7 @@ const HeaderSkeleton = () => {
 
                     {/* Center: Logo */}
                     <div className="logo">
-                        <Link href="/">
+                        <Link href={`/${locale}`}>
                             <Image
                                 loading="eager"
                                 src="/assets/images/logo/Desktop.svg"
@@ -929,9 +929,9 @@ export default function Header14() {
                                 {/* Default Quicklinks (only show when input is empty) */}
                                 {searchKeyWord.length === 0 && (
                                     <div className="p-4">
-                                        <h6 className="sub-menu__title fs-base">
+                                        <p className="sub-menu__title fs-base">
                                             {t("Quicklinks")}
-                                        </h6>
+                                        </p>
                                         <ul className="sub-menu__list list-unstyled">
                                             <li className="sub-menu__item">
                                                 <Link

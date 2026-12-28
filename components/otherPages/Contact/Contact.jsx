@@ -64,7 +64,7 @@ export default function Contact() {
           <div className="col-lg-6 mb-5">
             <div className="contact-us__form">
               <form className="needs-validation mx-lg-5" onSubmit={onSubmit} ref={formRef}>
-                <h4 className="pt-5 fs-3">{t("formTitle")}</h4>
+                <h1 className="pt-5 fs-3">{t("formTitle")}</h1>
                 <p className="fs-5">{t("formIntro")}</p>
                 {error ? <div style={{ color: "#b3261e" }} role="alert">{error}</div> : success && <div style={{ color: "#2e7d32" }} role="status">{success}</div>}
                 <div className="form-floating my-4">
@@ -93,19 +93,19 @@ export default function Contact() {
 
           {/* Contact information */}
           <div className="col-lg-6">
-            <h4 className="pt-5 mb-4 fs-3">{t("serviceTitle")}</h4>
+            <h2 className="pt-5 mb-4 fs-3">{t("serviceTitle")}</h2>
             <p className="mb-2 fs-5">1. {t("service1")}</p>
             <p className="mb-2 fs-5">
               2. {t.rich("service2", { email: () => <b><a href={`mailto:${SUPPORT_EMAIL}`} dir="ltr">{SUPPORT_EMAIL}</a></b> })}
             </p>
             <p className="mb-2 fs-5">3. {t("service3")}</p>
 
-            <h4 className="pt-5 mb-4 fs-3">{t("infoTitle")}</h4>
+            <h2 className="pt-5 mb-4 fs-3">{t("infoTitle")}</h2>
             <p className="mb-2 fs-5">{t("address")}</p>
             <p className="mb-2 fs-5">{t("emailLabel")}: <a href={`mailto:${INFO_EMAIL}`} dir="ltr">{INFO_EMAIL}</a></p>
             <p className="mb-2 fs-5">{t("phoneLabel")}: <a href={`tel:${PHONES.split(" / ")[0].replace(/\s/g, "")}`} dir="ltr">{PHONES}</a></p>
 
-            <h4 className="pt-4 mb-2 fs-3">{t("hoursTitle")}</h4>
+            <h2 className="pt-4 mb-2 fs-3">{t("hoursTitle")}</h2>
             <p className="mb-2 fs-5">{t("hoursWeek")}</p>
             <p className="fs-5">{t("hoursClosed")}</p>
           </div>

@@ -112,7 +112,7 @@ const FragranceBreakdown = ({ product }) => {
 
               {/* Card body */}
               <div className="pdp-fragrance-ae__card-body">
-                <h3 className="pdp-fragrance-ae__card-title" itemProp="name">{note.subtitle}</h3>
+                <h2 className="pdp-fragrance-ae__card-title" itemProp="name">{note.subtitle}</h2>
                 {note.name && (
                   <p className="pdp-fragrance-ae__card-name" style={{ margin: 0, fontWeight: 500, color: "var(--pdp-ink, #1A1A1A)", fontSize: "0.95rem" }}>
                     {note.name}

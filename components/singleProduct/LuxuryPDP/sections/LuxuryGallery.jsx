@@ -55,7 +55,11 @@ const Badges = ({ product }) => {
           className="pdp-badge pdp-badge--custom"
           style={{ backgroundColor: product.label_color || "#1A1A1A" }}
         >
-          {product.label_name}
+          {isAr
+            ? (product.label_name_ar ||
+              ({ hot: "رائج", new: "جديد", sale: "تخفيض", bestseller: "الأكثر مبيعاً" }[String(product.label_name).trim().toLowerCase()]) ||
+              product.label_name)
+            : product.label_name}
         </span>
       )}
     </div>
@@ -214,8 +218,8 @@ const LuxuryGallery = ({ images = [], product, activeIndex, setActiveIndex }) =>
                 alt={
                   idx === activeIndex
                     ? he.decode(
-                        (isAr ? product?.product_name_ar : product?.product_name) || "Product"
-                      )
+                      (isAr ? product?.product_name_ar : product?.product_name) || "Product"
+                    )
                     : ""
                 }
                 fill
@@ -308,7 +312,7 @@ const LuxuryGallery = ({ images = [], product, activeIndex, setActiveIndex }) =>
               aria-label="Previous image"
               type="button"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="15 18 9 12 15 6" /></svg>
             </button>
           )}
 
@@ -333,7 +337,7 @@ const LuxuryGallery = ({ images = [], product, activeIndex, setActiveIndex }) =>
               aria-label="Next image"
               type="button"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9 18 15 12 9 6" /></svg>
             </button>
           )}
         </div>,

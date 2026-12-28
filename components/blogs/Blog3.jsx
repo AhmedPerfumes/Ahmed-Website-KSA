@@ -47,7 +47,7 @@ export default function Blog3() {
         </div>
       </section>
       <section className="blog-page container">
-        <h2 className="d-none">The Blog</h2>
+        {/* <h2 className="d-none">The Blog</h2> */}
         <div className="blog-list">
           {filteredBlogs.map((elm, i) => (
             <div key={i} className="blog-list__item">

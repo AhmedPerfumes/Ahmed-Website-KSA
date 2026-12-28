@@ -15,8 +15,23 @@
 
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
+import { NextResponse } from 'next/server';
 
-export default createMiddleware(routing);
+const intlMiddleware = createMiddleware(routing);
+
+// Lowercase a path while leaving percent-encoded bytes (e.g. %D8%A7) untouched
+const lowerPath = (p) => p.replace(/%[0-9a-fA-F]{2}|[^%]+|%/g, (m) => (m[0] === '%' && m.length === 3 ? m : m.toLowerCase()));
+
+export default function middleware(request) {
+  const { pathname } = request.nextUrl;
+  const lower = lowerPath(pathname);
+  if (lower !== pathname) {
+    const url = request.nextUrl.clone();
+    url.pathname = lower;
+    return NextResponse.redirect(url, 301);
+  }
+  return intlMiddleware(request);
+}
 
 export const config = {
   matcher: [

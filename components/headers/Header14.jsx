@@ -723,11 +723,11 @@ const HeaderSkeleton = () => {
             {/* Top Bar Skeleton */}
             <div className="bg-black" style={{ height: "2.5rem" }}>
                 <div className="container h-100 d-flex align-items-center justify-content-center">
-                    <Skeleton 
-                        variant="text" 
-                        width={300} 
-                        height={20} 
-                        sx={{ bgcolor: "rgba(255,255,255,0.2)" }} 
+                    <Skeleton
+                        variant="text"
+                        width={300}
+                        height={20}
+                        sx={{ bgcolor: "rgba(255,255,255,0.2)" }}
                     />
                 </div>
             </div>
@@ -755,7 +755,7 @@ const HeaderSkeleton = () => {
 
                     {/* Center: Logo */}
                     <div className="logo flex-0-0-auto d-flex align-items-center justify-content-center">
-                        <Link href="/">
+                        <Link href={`/${locale}`}>
                             <Image
                                 loading="eager"
                                 src="/assets/images/logo/Desktop.svg"
@@ -780,12 +780,12 @@ const HeaderSkeleton = () => {
             <div className="header-bottom border-top d-none d-lg-block">
                 <div className="container d-flex justify-content-center py-2" style={{ gap: "3.5rem" }}>
                     {[...Array(8)].map((_, i) => (
-                        <Skeleton 
-                            key={i} 
-                            variant="text" 
-                            width={70} 
-                            height={30} 
-                            sx={{ bgcolor: "rgba(0,0,0,0.05)" }} 
+                        <Skeleton
+                            key={i}
+                            variant="text"
+                            width={70}
+                            height={30}
+                            sx={{ bgcolor: "rgba(0,0,0,0.05)" }}
                         />
                     ))}
                 </div>
@@ -1002,9 +1002,8 @@ export default function Header14() {
 
     return (
         <>
-            <style>
-                {headerStyles} {marqueeStyles}
-            </style>
+            {/* dangerouslySetInnerHTML: React escapes ">" / "&" in <style> text during SSR, which breaks the CSS and causes a hydration mismatch */}
+            <style dangerouslySetInnerHTML={{ __html: `${headerStyles} ${marqueeStyles}` }} />
             <header id="header" className="header bg-white">
                 {/* Top Announcement Marquee */}
                 {topHeaderList.length > 0 && (
@@ -1058,9 +1057,8 @@ export default function Header14() {
                 {/* Search Popup Modal */}
                 <div
                     ref={containerRef}
-                    className={`header-tools__item hover-container ${
-                        isPopupOpen ? "js-content_visible" : "js-content_hidden"
-                    }`}
+                    className={`header-tools__item hover-container ${isPopupOpen ? "js-content_visible" : "js-content_hidden"
+                        }`}
                 >
                     <div className="search-popup js-hidden-content">
                         <button
@@ -1211,9 +1209,9 @@ export default function Header14() {
                                 {/* Default Quicklinks */}
                                 {searchKeyWord.length === 0 && (
                                     <div className="p-4">
-                                        <h6 className="sub-menu__title fs-base">
+                                        <p className="sub-menu__title fs-base">
                                             {t("Quicklinks")}
-                                        </h6>
+                                        </p>
                                         <ul className="sub-menu__list list-unstyled">
                                             <li className="sub-menu__item">
                                                 <Link

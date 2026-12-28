@@ -602,9 +602,9 @@ const ProductAccordion = ({ product, hideFragranceProfile = false }) => {
                                         width={500}
                                     />
                                     <div className="highlight-text">
-                                        <h6 className="highlight-title">
+                                        <p className="highlight-title">
                                             {item.head}
-                                        </h6>
+                                        </p>
                                         <p className="highlight-desc">
                                             {item.text}
                                         </p>
@@ -661,7 +661,7 @@ const ProductAccordion = ({ product, hideFragranceProfile = false }) => {
 
                         <div className="usage-text">
                             {/* The title now introduces the steps below the image */}
-                            <h4>{t("usage.howToApply")}</h4>
+                            <p className="fs-5">{t("usage.howToApply")}</p>
                             <ol className="usage-steps">
                                 {usageInfo.text.map((step, i) => (
                                     <li key={i}>{step}</li>
@@ -669,7 +669,7 @@ const ProductAccordion = ({ product, hideFragranceProfile = false }) => {
                             </ol>
                             {product?.how_to_use && (
                                 <div className="usage-summary">
-                                    <h4>{t("usage.summary")}</h4>
+                                    <p>{t("usage.summary")}</p>
                                     <p>{product.how_to_use}</p>
                                 </div>
                             )}
@@ -709,9 +709,9 @@ const ProductAccordion = ({ product, hideFragranceProfile = false }) => {
                                     width={500}
                                 />
                                 <div className="highlight-text">
-                                    <h6 className="highlight-title">
+                                    <p className="highlight-title">
                                         {item.head}
-                                    </h6>
+                                    </p>
                                     <p className="highlight-desc">
                                         {item.text}
                                     </p>

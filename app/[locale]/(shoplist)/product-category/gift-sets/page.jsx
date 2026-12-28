@@ -1,4 +1,6 @@
 import Footer14 from "@/components/footers/Footer14";
+import JsonLd from "@/components/common/JsonLd";
+import { buildBreadcrumbSchema, buildFaqSchema, SITE_URL } from "@/utlis/schemaHelpers";
 import PremiumProductGrid from "@/components/shoplist/premium/PremiumProductGrid";
 import React from "react";
 import QuickView from "@/components/modals/QuickView";
@@ -59,6 +61,16 @@ const GiftSetsPage = async ({ params }) => {
 
     return data && (
       <>
+        <JsonLd
+          data={[
+            buildBreadcrumbSchema([
+              { name: locale === "ar" ? "الرئيسية" : "Home", url: `${SITE_URL()}/${locale}` },
+              { name: locale === "ar" ? "المتجر" : "Shop", url: `${SITE_URL()}/${locale}/shop` },
+              { name: locale === "ar" ? categoryLabelAr : categoryLabel },
+            ]),
+            buildFaqSchema(activeDescription, data.faqs),
+          ]}
+        />
         <QuickView />
         <main>
           <PremiumProductGrid

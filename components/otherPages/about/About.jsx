@@ -65,9 +65,9 @@ export default function About() {
 
           {/* Right Side - Text */}
           <div className="col-lg-6 text-center text-lg-start">
-            <h4 className="fs-2">
+            <h1 className="fs-2">
               {t("Celebrating 25 Years of Fragrant Excellence")}
-            </h4>
+            </h1>
             <p className="fs-5">
               {t(
                 "Founded by Mr Kafeel Ahmed in 2000 Ahmed Al Maghribi Perfumes is a beacon of tradition and quality in the realm of Arabic fragrances Our journey is deeply rooted in respect for our cultural heritage dedicated to crafting scents that capture the essence of our region with the finest globally sourced ingredients"
@@ -89,7 +89,7 @@ export default function About() {
         <div className="row align-items-center pt-5">
           {/* Left Side - Text */}
           <div className="col-lg-6 mb-lg-0 text-center text-lg-start">
-            <h4 className="fs-2">{t("The Visionary Behind the Fragrance")}</h4>
+            <h2 className="fs-2">{t("The Visionary Behind the Fragrance")}</h2>
             <p className="fs-5">
               {t(
                 "Mr Kafeel Ahmed born and raised in the vibrant city of Mumbai has always possessed a deep seated passion for creation and innovation Despite initially being distant from the realms of luxury and fragrance his fascination with crafting unique experiences drew him into the captivating world of perfumery In 2000 he founded Ahmed Al Maghribi Perfumes starting with a humble home based factory and a single retail outlet Through relentless determination and the steadfast support of his dedicated team he navigated challenges to establish a brand that has become synonymous with luxury fragrances earning recognition across the GCC and beyond"
@@ -140,7 +140,7 @@ export default function About() {
                     className="img-fluid"
                   />
                 </div>
-                <h4 className="fw-bold mt-3">Fragrance</h4>
+                <h3 className="fw-bold mt-3 fs-5">Fragrance</h3>
                 <p className="text-muted">
                   Made from carefully selected raw materials
                 </p>
@@ -160,7 +160,7 @@ export default function About() {
                     className="img-fluid"
                   />
                 </div>
-                <h4 className="fw-bold mt-3">Quality</h4>
+                <h3 className="fw-bold mt-3 fs-5">Quality</h3>
                 <p className="text-muted">
                   Over the years, we have continued to persevere to make the
                   best Arabic perfumes in Dubai
@@ -181,7 +181,7 @@ export default function About() {
                     className="img-fluid"
                   />
                 </div>
-                <h4 className="fw-bold mt-3">Natural</h4>
+                <h3 className="fw-bold mt-3 fs-5">Natural</h3>
                 <p className="text-muted">
                   Products made by hands, using the highest quality and all
                   natural ingredients

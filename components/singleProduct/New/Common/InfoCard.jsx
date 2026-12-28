@@ -18,7 +18,7 @@ const InfoCard = ({
 
       {/* Text */}
       <div className="info-card-text">
-        {title && <h6 className="info-card-title">{title}</h6>}
+        {title && <p className="info-card-title">{title}</p>}
         {description && ( <p className="info-card-desc">{description}</p> )}
       </div>
     </div>

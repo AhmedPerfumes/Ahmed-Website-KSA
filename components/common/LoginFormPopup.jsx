@@ -1,8 +1,10 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { useLocale } from "next-intl";
 
 export default function LoginFormPopup() {
+  const locale = useLocale();
   return (
     <div
       className="aside aside_right overflow-hidden customer-forms"
@@ -51,7 +53,7 @@ export default function LoginFormPopup() {
                   Remember me
                 </label>
               </div>
-              <a href="/reset_password" className="btn-text ms-auto">
+              <a href={`/${locale}/reset_password`} className="btn-text ms-auto">
                 Lost password?
               </a>
             </div>

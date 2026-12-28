@@ -160,9 +160,9 @@ export default function RelatedSlider({ relatedProds }) {
 
               <div className="pc__info position-relative">
                 <p className="pc__category">{elm.category_name}</p>
-                <h6 className="pc__title">
+                <h3 className="pc__title">
                   <Link href={`/en/shop/${removeSpecialCharactersAndAmp(elm.category_name).split(' ').join('-').toLowerCase()}/${elm.subcategory && removeSpecialCharactersAndAmp(elm.subcategory.subcategory_name).split(" ").join('-').toLowerCase()}/${removeSpecialCharactersAndAmp(elm.product_name).split(' ').join('-').toLowerCase()}`}>{elm?.product_name && he.decode(elm?.product_name)}</Link>
-                </h6>
+                </h3>
                 <div className="product-card__price d-flex">
                   { price(elm) }
                 </div>

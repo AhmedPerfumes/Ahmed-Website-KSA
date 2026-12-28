@@ -106,7 +106,7 @@ export default function OrderTrack() {
     <section className="shop-checkout container">
       <div className="order-tracking">
         <form onSubmit={onTrack} className="needs-validation">
-          <h2 className="page-title">Order Tracking</h2>
+          <h1 className="page-title">Order Tracking</h1>
           <p>
             To track your order please enter your Order ID and Billing Email Address in the box below and
             press the "Track" button.

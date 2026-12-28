@@ -1,6 +1,8 @@
 import Blog3 from "@/components/blogs/Blog3";
 import BlogDetails from "@/components/blogs/BlogDetails";
 import Footer14 from "@/components/footers/Footer14";
+import JsonLd from "@/components/common/JsonLd";
+import { buildBlogPostingSchema, buildBreadcrumbSchema, SITE_URL } from "@/utlis/schemaHelpers";
 
 import { allBlogs } from "@/data/blogs";
 import React from "react";
@@ -127,12 +129,12 @@ export async function generateMetadata({ params }) {
       const seoTitle =
       locale === "ar"
         ? (meta.seo_title_ar || blog?.name)
-        : meta.seo_title;
+        : (meta.seo_title || blog?.name);
 
       const seoDescription =
       locale === "ar"
         ? (meta.seo_description_ar || blog?.description)
-        : meta.seo_description;
+        : (meta.seo_description || blog?.description);
 
       const fullTitle = seoTitle ? `${seoTitle}` : locale === "ar"
         ? "اشترِ أفضل العطور عبر الإنترنت | أحمد المغربي للعطور"
@@ -217,6 +219,16 @@ const BlogDetailsPage = async ({ params }) => {
       // console.log(data);
       return (
         <>
+          <JsonLd
+            data={[
+              buildBlogPostingSchema({ blog: data, locale, url: `${SITE_URL()}/${locale}/blog/${blogName}` }),
+              buildBreadcrumbSchema([
+                { name: locale === "ar" ? "الرئيسية" : "Home", url: `${SITE_URL()}/${locale}` },
+                { name: locale === "ar" ? "المدونة" : "Blog", url: `${SITE_URL()}/${locale}/blog` },
+                { name: data?.name || data?.title },
+              ]),
+            ]}
+          />
           <main className="page-wrapper">
             <div className="mb-4 pb-4"></div>
             <BlogDetails blog={data} locale={locale} />

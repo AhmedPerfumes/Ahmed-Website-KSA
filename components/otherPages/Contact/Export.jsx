@@ -42,7 +42,7 @@ export default function Export() {
                 src="https://www.ahmedalmaghribi.com/wp-content/uploads/2024/07/SHOP-VIDEO-1.mp4"
                 type="video/mp4"
               />
-              Your browser does not support the video tag.
+              {t("Your browser does not support the video tag.")}
             </video>
           </div>
           <div className="col-md-6 text-center pt-5">

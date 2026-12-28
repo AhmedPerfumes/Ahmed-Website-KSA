@@ -1,4 +1,9 @@
 {
+  "Your browser does not support the video tag.": "متصفحك لا يدعم عرض الفيديو.",
+  "Sort by popularity": "الترتيب حسب الشعبية",
+  "Sort by latest": "الترتيب حسب الأحدث",
+  "Sort by price: low to high": "الترتيب حسب السعر: من الأقل إلى الأعلى",
+  "Sort by price: high to low": "الترتيب حسب السعر: من الأعلى إلى الأقل",
   "NationalAddressHelp": {
     "text": "لا تعرف عنوانك الوطني؟ احصل عليه بسهولة <link>عبر واتساب (اضغط هنا)</link>"
   },
@@ -159,7 +164,7 @@
     "loyaltyComingSoon": "نقاط الولاء قريباً!",
     "login": "تسجيل الدخول",
     "register": "إنشاء حساب",
-    "mobileLabel": "رقم الجوال (مثال: 0500000000) *",
+    "mobileLabel": "رقم الجوال (مثال: ٠٥٠٠٠٠٠٠٠٠) *",
     "passwordLabel": "كلمة المرور *",
     "rememberMe": "تذكرني",
     "lostPassword": "نسيت كلمة المرور؟",
@@ -1887,7 +1892,7 @@
     "buildingOptional": "المبنى (اختياري)",
     "shortNationalAddress": "العنوان الوطني المختصر",
     "password": "كلمة المرور",
-    "egMobile": "مثال: 0500000000",
+    "egMobile": "مثال: ٠٥٠٠٠٠٠٠٠٠",
     "egSna": "مثال: ABCD1234",
     "shipDifferent": "الشحن إلى عنوان مختلف",
     "createAccount": "إنشاء حساب",

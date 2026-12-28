@@ -3,7 +3,7 @@ import React from "react";
 function Privacy() {
   return (
     <div className="container mw-1300 mt-5">
-      <h3>Privacy Policy</h3>
+      <h1>Privacy Policy</h1>
       <p className="fs-6 mt-5">
         <b> Ahmed Al Maghribi Perfumes LLC</b> is committed to respecting your
         privacy and protecting your personal information. We recognize our

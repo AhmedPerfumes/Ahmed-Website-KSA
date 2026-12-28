@@ -3,6 +3,8 @@ import MobileFooter2 from '@/components/footers/MobileFooter2';
 import Header14 from "@/components/headers/Header14";
 import StoreLocator from "@/components/otherPages/storelocator/StoreLocator";
 import React from "react";
+import JsonLd from "@/components/common/JsonLd";
+import { buildStoreSchemas } from "@/utlis/schemaHelpers";
 
 import { buildStaticPageMetadata } from "@/utlis/seoHelper";
 
@@ -65,6 +67,7 @@ export default async function StoreLocationPage({ params }) {
 
   return (
     <>
+      <JsonLd data={buildStoreSchemas(stores, locale)} />
       <main>
         <StoreLocator initialStores={stores} locale={locale} />
       </main>

@@ -253,11 +253,11 @@ export default function RelatedSlider({ relatedProds }) {
 
                 <div className="pc__info position-relative">
                   <p className="pc__category">{getCategoryName(elm)}</p>
-                  <h6 className="pc__title">
+                  <h3 className="pc__title">
                     <Link href={`/${locale}/shop/${removeSpecialCharactersAndAmp(elm.category_name).split(' ').join('-').toLowerCase()}/${isSubcategory(elm.category_name.split(' ').join('-').toLowerCase(), elm.subcategory)}/${removeSpecialCharactersAndAmp(elm.product_name).split(' ').join('-').toLowerCase()}`}>
                       {prodName}
                     </Link>
-                  </h6>
+                  </h3>
                   <div className="product-card__price d-flex">
                     { price(elm) }
                   </div>

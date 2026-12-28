@@ -199,11 +199,11 @@ export default function ItemFamilySlider({ product, itemFamilyProds }) {
         <div className="ifs-panel">
             <div className="ifs-header">
                 <p className="ifs-eyebrow">{isAr ? "قد يعجبك أيضاً" : "You May Also Like"}</p>
-                <h3 className="ifs-title">
+                <p className="ifs-title fs-4">
                     {familyName
                         ? (isAr ? <>المزيد من <em>{familyName}</em></> : <>More from <em>{familyName}</em></>)
                         : (isAr ? "أكمل مجموعتك" : "Complete Your Collection")}
-                </h3>
+                </p>
             </div>
 
             <div className="ifs-slider-wrap">

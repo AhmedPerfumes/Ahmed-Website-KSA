@@ -156,6 +156,7 @@ const LuxuryPDP = ({ product, category, subcategory, initialReviews = null }) =>
       <ProductSchema
         product={product}
         reviews={reviews}
+        locale={locale}
         canonicalUrl={`${process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://ksa.ahmedalmaghribi.com"}/${locale}/shop/${category}/${subcategory}/${he
         .decode(String(product.product_name || ""))
         .replace(/&/g, "")
