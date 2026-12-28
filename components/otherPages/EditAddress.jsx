@@ -53,114 +53,10 @@ export default function EditAddress() {
     const loadAddresses = async (cid, userInfo) => {
         if (!cid) return;
         try {
-<<<<<<< HEAD
-            const user = JSON.parse(safeAtob(raw));
-            customer_id = user.id;
-            // ⭐️ MODIFICATION: Extract name, email, and mobile from the decoded user object
-            defaultUserInfo = {
-                name: user.name || "",
-                email: user.email || "",
-                mobile: user.mobile || user.phone || "" // Use mobile or phone if available
-            };
-        } catch {}
-    }
-    setCustomerId(customer_id);
-
-    if (customer_id) {
-        fetch(`${API_BASE}api/customerAddressDetails`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ customer_id }),
-        })
-            .then((res) => res.json())
-            .then((data) => {
-                if (data.addresses && data.addresses.length) {
-                    // 🔹 Step 1: parse API response
-                    const parsed = data.addresses.map((addr) => ({
-                        id: addr.id,
-                        name: addr.name || defaultUserInfo.name, // 👈 Apply user info as fallback
-                        email: addr.email || defaultUserInfo.email, // 👈 Apply user info as fallback
-                        mobile: addr.phone || defaultUserInfo.mobile, // 👈 Apply user info as fallback
-                        area: addr.city || "",
-                        building: addr.address || "",
-                        building_name: addr.area || "", // DB area column stores Building data
-                        province: addr.state || "",
-                        short_national_address: addr.short_national_address || "",
-                        isDefault: addr.is_default === 1,
-                    }));
-
-                    // 🔹 Step 2: check localStorage for last default
-                    const stored = localStorage.getItem("address");
-                    if (stored) {
-                        try {
-                            let def;
-                            try { def = JSON.parse(decodeURIComponent(escape(atob(stored)))); } catch { def = JSON.parse(atob(stored)); }
-                            parsed.forEach((a) => {
-                                a.isDefault = a.id === def.id;
-                                if (a.id === def.id && !a.building_name && def.area) {
-                                    a.building_name = def.area;
-                                }
-                            });
-                        } catch {}
-                    }
-
-                    // 🔹 Step 3: keep array of exactly 2, using defaultUserInfo for un-filled spots
-                    setAddresses([
-                        parsed[0] || {
-                            id: -1,
-                            ...defaultUserInfo, // 👈 Use defaultUserInfo for the first fallback
-                            area: "",
-                            building: "",
-                            building_name: "",
-                            province: "",
-                            short_national_address: "",
-                            isDefault: false,
-                        },
-                        parsed[1] || {
-                            id: -1,
-                            ...defaultUserInfo, // 👈 Use defaultUserInfo for the second fallback
-                            area: "",
-                            building: "",
-                            building_name: "",
-                            province: "",
-                            short_national_address: "",
-                            isDefault: false,
-                        },
-                    ]);
-                } else {
-                    // ⭐️ ADDITION: Handle case where API returns NO addresses
-                    setAddresses([
-                        {
-                            id: -1,
-                            ...defaultUserInfo, // 👈 Use defaultUserInfo when no addresses exist
-                            area: "",
-                            building: "",
-                            building_name: "",
-                            province: "",
-                            short_national_address: "",
-                            isDefault: false,
-                        },
-                        {
-                            id: -1,
-                            ...defaultUserInfo, // 👈 Use defaultUserInfo when no addresses exist
-                            area: "",
-                            building: "",
-                            building_name: "",
-                            province: "",
-                            short_national_address: "",
-                            isDefault: false,
-                        },
-                    ]);
-                }
-            })
-            .catch(() => {
-                /* handle fetch errors */
-=======
             const res = await fetch(`${API_BASE}api/customerAddressDetails`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ customer_id: cid }),
->>>>>>> saad
             });
             const data = await res.json();
             if (data?.addresses && data.addresses.length) {
@@ -172,6 +68,7 @@ export default function EditAddress() {
                     mobile: addr.phone || userInfo.mobile,
                     area: addr.city || "",
                     building: addr.address || "",
+                    building_name: addr.area || "", // DB area column stores Building data
                     province: addr.state || "",
                     short_national_address: addr.short_national_address || "",
                     isDefault: addr.is_default === 1 || addr.is_default === true,
@@ -189,6 +86,7 @@ export default function EditAddress() {
                         ...userInfo,
                         area: "",
                         building: "",
+                        building_name: "",
                         province: "",
                         short_national_address: "",
                         isDefault: false,
@@ -198,6 +96,7 @@ export default function EditAddress() {
                         ...userInfo,
                         area: "",
                         building: "",
+                        building_name: "",
                         province: "",
                         short_national_address: "",
                         isDefault: false,
@@ -210,6 +109,7 @@ export default function EditAddress() {
                         ...userInfo,
                         area: "",
                         building: "",
+                        building_name: "",
                         province: "",
                         short_national_address: "",
                         isDefault: false,
@@ -219,6 +119,7 @@ export default function EditAddress() {
                         ...userInfo,
                         area: "",
                         building: "",
+                        building_name: "",
                         province: "",
                         short_national_address: "",
                         isDefault: false,
@@ -243,7 +144,7 @@ export default function EditAddress() {
 
         if (raw) {
             try {
-                const user = JSON.parse(atob(raw));
+                const user = JSON.parse(safeAtob(raw));
                 customer_id = user.id;
                 defaultUserInfo = {
                     name: user.name || "",
@@ -376,33 +277,6 @@ export default function EditAddress() {
                 };
             }
 
-<<<<<<< HEAD
-            const defaultAddr = updated.find((addr) => addr.isDefault);
-            if (defaultAddr) {
-                localStorage.setItem(
-                    "address",
-                    btoa(unescape(encodeURIComponent(
-                        JSON.stringify({
-                            id: defaultAddr.id,
-                            name: defaultAddr.name,
-                            email: defaultAddr.email,
-                            phone: defaultAddr.mobile,
-                            state: defaultAddr.province,
-                            city: defaultAddr.area,
-                            address: defaultAddr.building,
-                            area: defaultAddr.building_name || "", // store building in area column
-                            building_name: defaultAddr.building_name || "",
-                            short_national_address: defaultAddr.short_national_address,
-                            customer_id: customerId,
-                            is_default: 1,
-                        })
-                    ))
-                    )
-                );
-            }
-
-=======
->>>>>>> saad
             return updated;
         });
 
@@ -437,13 +311,9 @@ export default function EditAddress() {
                 if (res.error == 'Unauthorized' || res.message == 'Unauthorized') {
                     localStorage.removeItem('token');
                     localStorage.removeItem('user');
-<<<<<<< HEAD
-                    window.location.href = `/${locale}/login_register`;
-=======
                     localStorage.removeItem('address');
-                    window.location.href = '/login_register';
+                    window.location.href = `/${locale}/login_register`;
                     return;
->>>>>>> saad
                 }
             }
             // Re-fetch fresh address details from API after update

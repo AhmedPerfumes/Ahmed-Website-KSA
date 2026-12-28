@@ -8,10 +8,7 @@ import Head from "next/head";
 import { notFound } from "next/navigation";
 import { headers } from 'next/headers';
 import CollapsibleDescription from "@/components/shoplist/CollapsibleDescription";
-<<<<<<< HEAD
 import { sanitizeText } from "@/utlis/seoHelper";
-=======
->>>>>>> saad
 
 import he from "he";
 
@@ -347,7 +344,6 @@ export async function generateMetadata({ params }) {
   }
 }
 
-<<<<<<< HEAD
 const ProductDetailsPage16 = async ({ params }) => {
   const {locale} = params;
   const [categoryName, subCategoryName, product] = params.product;
@@ -358,16 +354,6 @@ const ProductDetailsPage16 = async ({ params }) => {
     const initialReviews = await getReviews(data?.product_id);
     const activeDescription = locale === 'ar' ? (data.seo_content_ar || data.seo_content) : data.seo_content;
     const title = locale === 'ar' ? "عن هذا المنتج" : "About this Product";
-=======
-const ProductDetailsPage16 = async({ params }) => {
-  const { locale } = params;
-  const [ categoryName, subCategoryName, product ] = params.product;
-  // console.log(categoryName, subCategoryName, product);
-  try {
-    const data = await getproduct(categoryName, subCategoryName, product);
-     const activeDescription = locale === 'ar' ? (data.seo_content_ar || data.seo_content) : data.seo_content;
-        const title = locale === 'ar' ? "عن هذا المنتج" : "About this Product";
->>>>>>> saad
     // console.log(data);
     return (
       <>
@@ -404,22 +390,10 @@ const ProductDetailsPage16 = async({ params }) => {
             content="Ahmed Al Maghribi Perfumes"
           />
         </Head>
-<<<<<<< HEAD
         {/* Product JSON-LD is rendered once by LuxuryPDP/ProductSchema */}
         <main>
           <div className="mb-md-1 pb-md-3"></div>
           <SingleProduct11 category={ categoryName } subcategory={ subCategoryName } product={ data } initialReviews={ initialReviews } />
-=======
-        <Header14 />
-        <ProductSchema
-          category={categoryName}
-          subcategory={subCategoryName}
-          product={data}
-        />
-        <main className="page-wrapper">
-          <div className="mb-md-1 pb-md-3"></div>
-          <SingleProduct11 category={ categoryName } subcategory={ subCategoryName } product={ data } />
->>>>>>> saad
           <RelatedSlider relatedProds={ data.related_prods }/>
           <CollapsibleDescription description={activeDescription} title={title} />
         </main>
