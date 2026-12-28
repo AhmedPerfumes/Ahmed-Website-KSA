@@ -191,7 +191,6 @@ function DiscountGrid({ title, onlyDiscounted = false }) {
     return categoryMap[categorySlug] || "online-exclusive";
   };
 
-<<<<<<< HEAD
   const handleReset = () => {
     setPriceRange([0, maxPrice]);
     setStockAvailability('all');
@@ -249,15 +248,6 @@ function DiscountGrid({ title, onlyDiscounted = false }) {
 
     return sortItems(filtered, sortOption);
   }, [rawProducts, priceRange, sortOption, onlyDiscounted, searchTerm, stockAvailability, selectedLabels, selectedSubcategories, selectedTags, bogoByProductId]);
-=======
-  const filteredProducts = products
-    .filter((p) => p.product_qty > 0)
-    .filter(
-      (p) =>
-        !onlyDiscounted ||
-        (p.discount && (Number(p.discount.value) > 0 || Number(p.discount.final_price) > 0))
-    );
->>>>>>> saad
 
   const totalPages = Math.ceil(filteredProducts.length / perPage);
   const currentProducts = filteredProducts.slice((page - 1) * perPage, page * perPage);
@@ -269,7 +259,6 @@ function DiscountGrid({ title, onlyDiscounted = false }) {
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4 gap-3">
         <h2 className="section-title fw-normal mb-0 text-uppercase h4 text-center text-md-start w-100">{title}</h2>
 
-<<<<<<< HEAD
         <div className="shop-acs d-flex align-items-center justify-content-end gap-2 gap-md-3 position-relative w-100 w-md-auto" ref={ref}>
           <div className="search-field position-relative flex-grow-1 flex-md-grow-0">
             <input
@@ -294,132 +283,6 @@ function DiscountGrid({ title, onlyDiscounted = false }) {
             >
               <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
             </svg>
-=======
-      <div
-        className={`products-grid row row-cols-2 row-cols-md-3 row-cols-lg-${selectedColView}`}
-      >
-        {currentProducts.map((elm, i) => (
-          <div key={i} className="product-card-wrapper">
-            <div className="product-card mb-3 mb-md-4 mb-xxl-5">
-              <div className="pc__img-wrapper">
-                <Swiper
-                  className="background-img"
-                  slidesPerView={1}
-                  navigation={false}
-                  modules={[Navigation]}
-                >
-                  {JSON.parse(elm.images).map((img, index) => (
-                    <SwiperSlide key={index}>
-                      <Link
-                        href={`/${locale}/shop/${removeSpecialCharactersAndAmp(
-                          elm.category_name
-                        )
-                          .split(" ")
-                          .join("-")
-                          .toLowerCase()}/${isSubcategory(
-                          elm.category_name,
-                          elm.subcategory
-                        )}/${removeSpecialCharactersAndAmp(elm.product_name)
-                          .split(" ")
-                          .join("-")
-                          .toLowerCase()}`}
-                      >
-                        <Image
-                          loading="lazy"
-                          src={`${process.env.NEXT_PUBLIC_API_URL}storage/${img}`}
-                          width={330}
-                          height={400}
-                          alt={elm.product_name}
-                          className={`pc__img ${
-                            index === 1 ? "pc__img-second" : ""
-                          }`}
-                        />
-                      </Link>
-                    </SwiperSlide>
-                  ))}
-                </Swiper>
-
-                {elm.label_name && (
-                  <div
-                    style={{ backgroundColor: elm.label_color }}
-                    className="product-label text-uppercase text-white top-0 right-0 mt-2 mx-2"
-                  >
-                    {elm.label_name}
-                  </div>
-                )}
-
-                {elm.product_qty <= 0 ? (
-                  <div
-                    style={{ backgroundColor: "#dc3545" }}
-                    className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
-                  >
-                    Out Of Stock
-                  </div>
-                ) : (
-                  elm.discount && (
-                    <div
-                      style={{ backgroundColor: "#198754" }}
-                      className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
-                    >
-                      {elm.discount.discount_type === "amount"
-                        ? "Sale"
-                        : `Sale ${elm.discount.value}%`}
-                    </div>
-                  )
-                )}
-
-                {elm.product_qty > 0 && (
-                  <button
-                    className="pc__atc btn anim_appear-bottom position-absolute border-0 text-uppercase fw-medium"
-                    onClick={() =>
-                      addProductToCart({
-                        ...elm,
-                        category_name: elm.category_name,
-                        subcategory_name:
-                          elm.subcategory?.subcategory_name,
-                      })
-                    }
-                    disabled={isAddedToCartProducts(elm.product_id)}
-                  >
-                    {t(
-                      isAddedToCartProducts(elm.product_id)
-                        ? "Already Added"
-                        : "Add To Cart"
-                    )}
-                  </button>
-                )}
-              </div>
-
-              <div className="pc__info position-relative">
-                <p className="pc__category">
-                  {t(elm.category_name)}
-                </p>
-
-                <h6 className="pc__title">
-                  <Link
-                    href={`/${locale}/shop/${removeSpecialCharactersAndAmp(
-                      elm.category_name
-                    )
-                      .split(" ")
-                      .join("-")
-                      .toLowerCase()}/${isSubcategory(
-                      elm.category_name,
-                      elm.subcategory
-                    )}/${removeSpecialCharactersAndAmp(elm.product_name)
-                      .split(" ")
-                      .join("-")
-                      .toLowerCase()}`}
-                  >
-                    {t(he.decode(elm.product_name))}
-                  </Link>
-                </h6>
-
-                <div className="product-card__price d-flex">
-                  {renderPrice(elm, currency)}
-                </div>
-              </div>
-            </div>
->>>>>>> saad
           </div>
 
           <button

@@ -9,7 +9,6 @@ export default function FeedbackForm({ orderId = null, customerName = "Guest" })
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-<<<<<<< HEAD
   const [error, setError] = useState("");
   const t = useTranslations("Feedback");
 
@@ -20,8 +19,6 @@ export default function FeedbackForm({ orderId = null, customerName = "Guest" })
     setHoverRating(0);
     if (error) setError("");
   };
-=======
->>>>>>> saad
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -35,7 +32,6 @@ export default function FeedbackForm({ orderId = null, customerName = "Guest" })
     setSubmitting(true);
 
     try {
-<<<<<<< HEAD
       const baseUrl = (process.env.NEXT_PUBLIC_API_URL || "https://adminksa.ahmedalmaghribi.com/public/").replace(/\/+$/, "");
       const response = await fetch(`${baseUrl}/api/submitReview`, {
         method: "POST",
@@ -50,23 +46,6 @@ export default function FeedbackForm({ orderId = null, customerName = "Guest" })
           comment: message.trim(),
         }),
       });
-=======
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}api/submitReview`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            order_id: orderId,
-            customer_name: customerName,
-            star: rating,
-            comment: message,
-          }),
-        }
-      );
->>>>>>> saad
 
       if (response.ok) {
         setSubmitted(true);
@@ -78,14 +57,9 @@ export default function FeedbackForm({ orderId = null, customerName = "Guest" })
           setError(t("errSubmit"));
         }
       }
-<<<<<<< HEAD
     } catch (err) {
       console.error("Feedback submit error:", err);
       setError(t("errNetwork"));
-=======
-    } catch {
-      alert("Network error. Please try again.");
->>>>>>> saad
     } finally {
       setSubmitting(false);
     }
@@ -94,7 +68,6 @@ export default function FeedbackForm({ orderId = null, customerName = "Guest" })
   // Success State
   if (submitted) {
     return (
-<<<<<<< HEAD
       <div className="container my-4">
         <div
           className="mx-auto text-center p-4 p-md-5 rounded-4 shadow-sm"
@@ -145,18 +118,12 @@ export default function FeedbackForm({ orderId = null, customerName = "Guest" })
               </svg>
             ))}
           </div>
-=======
-      <div className="container mt-5 text-center">
-        <div className="alert alert-success">
-          Thank you for rating your website experience!
->>>>>>> saad
         </div>
       </div>
     );
   }
 
   return (
-<<<<<<< HEAD
     <div className="container my-4">
       <div
         className="card border-0 shadow-sm mx-auto overflow-hidden rounded-4"
@@ -293,69 +260,12 @@ export default function FeedbackForm({ orderId = null, customerName = "Guest" })
               >
                 {t("commentLabel")} <span className="text-muted fw-normal">{t("optional")}</span>
               </label>
-=======
-    <div className="container">
-      <div
-        className="card shadow-sm mx-auto"
-        style={{ maxWidth: "600px" }}
-      >
-        <div className="card-body text-center">
-          {/* Title */}
-          <h4 className="section-paragraph mb-2">
-            Rate Your Website Experience
-          </h4>
-
-          {/* Subtitle */}
-          <p className="text-muted mb-4">
-            This feedback is about your experience using our website —
-            not the product itself.
-          </p>
-
-          <form onSubmit={handleSubmit}>
-            {/* Star Rating */}
-            <div className="mb-4">
-              <p className="fw-semibold mb-2">
-                How was your experience using our website?
-              </p>
-
-              <div className="d-flex justify-content-center">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <span
-                    key={star}
-                    onClick={() => setRating(star)}
-                    onMouseEnter={() => setHoverRating(star)}
-                    onMouseLeave={() => setHoverRating(0)}
-                    style={{
-                      fontSize: "2.2rem",
-                      color:
-                        star <= (hoverRating || rating)
-                          ? "#ffc107"
-                          : "#e4e5e9",
-                      cursor: "pointer",
-                      transition: "color 0.2s ease",
-                      marginRight: "6px",
-                    }}
-                  >
-                    ★
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Text Area */}
-            <div className="mb-4">
-              <h5 className="section-paragraph mb-2">
-                Tell us about your experience using our website
-              </h5>
-
->>>>>>> saad
               <textarea
                 className="form-control"
                 id="feedbackMessage"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={4}
-<<<<<<< HEAD
                 placeholder={t("placeholder")}
                 style={{
                   fontSize: "14px",
@@ -366,15 +276,10 @@ export default function FeedbackForm({ orderId = null, customerName = "Guest" })
                 }}
                 onFocus={(e) => (e.target.style.borderColor = "#B9A16B")}
                 onBlur={(e) => (e.target.style.borderColor = "#E2DDD5")}
-=======
-                placeholder="Example: Was the website easy to use? Was checkout smooth?"
-                required
->>>>>>> saad
               />
             </div>
 
             {/* Submit Button */}
-<<<<<<< HEAD
             <div className="d-flex flex-column align-items-center">
               <button
                 type="submit"
@@ -407,13 +312,6 @@ export default function FeedbackForm({ orderId = null, customerName = "Guest" })
                     e.currentTarget.style.boxShadow = "0 6px 18px rgba(185, 161, 107, 0.35)";
                   }
                 }}
-=======
-            <div className="d-flex justify-content-center">
-              <button
-                type="submit"
-                className="btn-rounded btn-link_lg text-uppercase fw-medium"
-                disabled={submitting || rating === 0 || !message.trim()}
->>>>>>> saad
               >
                 {submitting ? (
                   <>
