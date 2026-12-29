@@ -570,7 +570,7 @@ export default function CheckoutClassic() {
     const user = isLoggedIn ? JSON.parse(safeAtob(localStorage.getItem('user'))) : null;
     if (!couponCode.trim()) { setCouponError(tc('couponRequired')); return; }
     if (!isOTPVerified && !isLoggedIn) { setCouponError(tc('verifyMobileFirst')); return; }
-    const eligibleItems = cartProducts.filter(i => !i.discount && !i.is_gift);
+    const eligibleItems = cartProducts.filter(i => !i.is_gift);
     if (!eligibleItems.length) { setCouponError(tc('couponNotApplicable')); setCouponCode(''); return; }
     const validCoupon = coupons.find(c => c.code.toLowerCase() === couponCode.toLowerCase());
     const payload = { company: 'KSA', salesType: 'EComm', couponRegistrationId: validCoupon ? validCoupon.couponRegistrationId : 0, couponCode: validCoupon ? '' : couponCode.trim(), mobileNo: user?.phone || formData.billingAddress.mobile, email: user?.email || formData.billingAddress.email };
@@ -583,7 +583,7 @@ export default function CheckoutClassic() {
     }
     const couponToApply = validCoupon || apiCoupon;
     if (!couponToApply) { setCouponError(tc('couponInvalid')); setCouponCode(''); return; }
-    setCartProducts(cartProducts.map(item => ({ ...item, ...((!item.discount && !item.is_gift) ? { is_coupon: true, value: couponToApply.value, coupon_type: couponToApply.coupon_type } : {}) })));
+    setCartProducts(cartProducts.map(item => ({ ...item, ...((!item.is_gift) ? { is_coupon: true, value: couponToApply.value, coupon_type: couponToApply.coupon_type } : {}) })));
     setCouponError(null); setCouponData(couponToApply); setCouponDataContext(couponToApply);
     setCouponSuccess(tc('couponApplied', { code: couponToApply.code, title: couponToApply.title || '' }));
   };
@@ -1540,8 +1540,8 @@ export default function CheckoutClassic() {
 
                   {/* ── SECTION 2: PAYMENT & ORDER ── */}
                   <div className={`cc-acc-section ${activeSection === 2 ? 'is-active'
-                      : !doneSection1 ? 'is-locked'
-                        : ''
+                    : !doneSection1 ? 'is-locked'
+                      : ''
                     }`}>
                     <div className="cc-acc-header"
                       onClick={() => doneSection1 && setActiveSection(activeSection === 2 ? 1 : 2)}

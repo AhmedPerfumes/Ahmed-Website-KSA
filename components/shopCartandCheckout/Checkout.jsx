@@ -677,10 +677,7 @@ export default function Checkout() {
     if (!couponCode.trim()) { setCouponError(tc('couponRequired')); return; }
     // OTP disabled — guests can apply coupons without mobile OTP verification
     // if (!isOTPVerified && !isLoggedIn) { setCouponError(tc('verifyMobileFirst')); return; }
-    const eligibleItems = cartProducts.filter(i => {
-      const isBogoProduct = promotionsContext?.some((promo) => promo.buy_products?.some((buyItem) => buyItem.product_id === i.product_id));
-      return !i.discount && !isBogoProduct && !i.is_gift && !i.collection_name;
-    });
+    const eligibleItems = cartProducts.filter(i => !i.is_gift);
     if (!eligibleItems.length) { setCouponError(tc('couponNotApplicable')); setCouponCode(''); return; }
     const validCoupon = coupons.find(c => c.code.toLowerCase() === couponCode.toLowerCase());
     const payload = { company: 'KSA', salesType: 'EComm', couponRegistrationId: validCoupon ? validCoupon.couponRegistrationId : 0, couponCode: validCoupon ? '' : couponCode.trim(), mobileNo: user?.phone || formData.billingAddress.mobile, email: user?.email || formData.billingAddress.email };
@@ -694,8 +691,7 @@ export default function Checkout() {
     const couponToApply = validCoupon || apiCoupon;
     if (!couponToApply) { setCouponError(tc('couponInvalid')); setCouponCode(''); return; }
     const updatedCartProducts = cartProducts.map(item => {
-      const isBogoProduct = promotionsContext?.some((promo) => promo.buy_products?.some((buyItem) => buyItem.product_id === item.product_id));
-      const isEligible = !item.discount && !isBogoProduct && !item.is_gift;
+      const isEligible = !item.is_gift;
       return { ...item, ...(isEligible ? { is_coupon: true, value: couponToApply.value, coupon_type: couponToApply.coupon_type } : {}) };
     });
     setCartProducts(updatedCartProducts);
@@ -1132,22 +1128,22 @@ export default function Checkout() {
     let p = parseFloat(elm.price);
     if (elm.is_gift) return `0.00${currency.symbol}`;
 
-    // BOGO: charge only paid quantity
-    if (bogoFreeQty > 0) {
-      return `${(p * paidQty).toFixed(2)}${currency.symbol}`;
-    }
-
     if (elm?.discount && new Date(now) >= new Date(elm.discount.start_date) && new Date(now) <= new Date(elm.discount.end_date)) {
       if (elm.discount.discount_type === 'percent') p = p - p / 100 * elm.discount.value;
       else p = elm.discount.final_price || p;
     } else if (!elm?.discount && elm?.sale_price && Number(elm.sale_price) > 0 && Number(elm.sale_price) < parseFloat(elm.price)) {
       // Legacy flat sale_price
       p = Number(elm.sale_price);
-    } else if (couponData?.type === 'customer' && elm.is_coupon) {
+    }
+    // Customer coupon applies on top of any item price (discounted / BOGO / collection too)
+    if (couponData?.type === 'customer' && elm.is_coupon) {
       if (couponData.coupon_type === 'percent') p = p - p / 100 * couponData.value;
       else p = p - couponData.value;
+      p = Math.max(0, p);
     }
-    return `${(p * elm.quantity).toFixed(2)}${currency.symbol}`;
+    // BOGO: charge only paid quantity
+    const qtyToCharge = bogoFreeQty > 0 ? paidQty : elm.quantity;
+    return `${(p * qtyToCharge).toFixed(2)}${currency.symbol}`;
   };
 
   // Whether an item has an active price reduction (for strikethrough display)
