@@ -532,8 +532,8 @@ const ProductInfoPanel = ({ product, category, subcategory, reviews = [], review
         <Link href={`/${locale}`}>{t("Home")}</Link>
         <span aria-hidden="true">›</span>
         <Link href={`/${locale}/product-category/${category}`}>{t(catLabel)}</Link>
-        <span aria-hidden="true">›</span>
-        <Link href={`/${locale}/product-category/${category}/${subcategory}`}>{t(subcatLabel)}</Link>
+        { category != 'hair-mist' && category != 'online-exclusive' ? <span aria-hidden="true">›</span> : null }
+        { category != 'hair-mist' && category != 'online-exclusive' ? <Link href={`/${locale}/product-category/${category}/${subcategory}`}>{t(subcatLabel)}</Link> : null }
         <span aria-hidden="true">›</span>
         <span aria-current="page">{productName}</span>
       </nav>
