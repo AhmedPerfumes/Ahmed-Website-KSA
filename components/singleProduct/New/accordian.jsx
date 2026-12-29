@@ -385,17 +385,17 @@ const ProductAccordion = ({ product, hideFragranceProfile = false }) => {
     const keyHighlightsData = [
         {
             head: t("highlights.longevity"),
-            text: product?.longevity,
+            text: locale === "ar" ? product?.longevity_ar || product?.longevity : product?.longevity,
             icon: "/assets/svg/time-alarm-timer.svg",
         },
         {
             head: t("highlights.occasion"),
-            text: product?.occasion,
+            text: locale === "ar" ? product?.occasion_ar || product?.occasion : product?.occasion,
             icon: "/assets/svg/moon-full-moon.svg",
         },
         {
             head: t("highlights.other"),
-            text: product?.additional_details,
+            text: locale === "ar" ? product?.additional_details_ar || product?.additional_details : product?.additional_details,
             icon: "/assets/svg/diamond.svg",
         },
     ].filter((item) => item.text);
@@ -667,10 +667,10 @@ const ProductAccordion = ({ product, hideFragranceProfile = false }) => {
                                     <li key={i}>{step}</li>
                                 ))}
                             </ol>
-                            {product?.how_to_use && (
+                            {(locale === "ar" ? product?.how_to_use_ar || product?.how_to_use : product?.how_to_use) && (
                                 <div className="usage-summary">
                                     <p>{t("usage.summary")}</p>
-                                    <p>{product.how_to_use}</p>
+                                    <p>{locale === "ar" ? product.how_to_use_ar || product.how_to_use : product.how_to_use}</p>
                                 </div>
                             )}
                         </div>
