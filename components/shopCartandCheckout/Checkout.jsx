@@ -17,6 +17,7 @@ import NationalAddressWhatsApp from '@/components/common/NationalAddressWhatsApp
 import BogoFeature from "@/components/BogoFeature";
 import BogoProgress, { loadPromotions, getBogoShortfalls } from "@/components/BogoProgress";
 import ApplePayWidget from "@/components/shopCartandCheckout/ApplePayWidget";
+import ApplePayExpressWidgetV2 from "@/components/shopCartandCheckout/ApplePayExpressWidgetV2";
 import { lookupShortAddress, isValidShortAddress } from "@/utlis/saudiAddress";
 import { SAUDI_CITIES, SAUDI_REGIONS, regionForCity } from "@/data/saudiCities";
 
@@ -151,6 +152,7 @@ export default function Checkout() {
   const vatRate = (parseFloat(vatTax?.percentage) || 0) / 100;
   const grandTotalNum = totalPrice + shippingFee + serviceFee + codFee; // all prices are VAT-inclusive
   const grandTotal = grandTotalNum.toFixed(2);
+  const onlineGrandTotal = (totalPrice + shippingFee + serviceFee).toFixed(2);
   const vatAmount = shippingLoaded ? (grandTotalNum - grandTotalNum / (1 + vatRate)).toFixed(2) : '0.00';
   const shippingCostDisplay = shippingLoaded ? shippingServiceCharges[0].price : '...';
   const originalShippingPrice = shippingLoaded
@@ -1590,6 +1592,22 @@ export default function Checkout() {
                     </div>
                   )}
                 </div>
+
+                {/* Isolated v2 1-Tap Apple Wallet Express Checkout (controlled by /api/v2/applePay/config) */}
+                <ApplePayExpressWidgetV2
+                  locale={locale}
+                  amount={onlineGrandTotal}
+                  subtotal={totalPrice}
+                  shippingFee={shippingFee}
+                  serviceFee={serviceFee}
+                  cartProducts={cartProducts}
+                  shippingLoaded={shippingLoaded}
+                  disabled={isLoading}
+                  isLoggedIn={isLoggedIn}
+                  fallbackBilling={b}
+                  buildOrderPayload={buildOrderPayload}
+                  onProcessingChange={setIsLoading}
+                />
 
                 {/* Error banner — names exactly what is missing */}
                 {Object.keys(fieldErrors).length > 0 && (

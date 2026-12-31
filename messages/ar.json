@@ -2005,7 +2005,13 @@
     "applePayUnavailable": "Apple Pay غير متاح حاليًا. يرجى اختيار طريقة دفع أخرى.",
     "applePayCancelled": "تم إلغاء Apple Pay. يمكنك المحاولة مرة أخرى أو اختيار طريقة دفع أخرى.",
     "applePaySuccess": "تم الدفع بنجاح. جارٍ التحويل…",
-    "applePayVerifying": "جارٍ التحقق من عملية الدفع…"
+    "applePayVerifying": "جارٍ التحقق من عملية الدفع…",
+    "expressOrContinue": "أو أدخل بيانات التوصيل أدناه",
+    "applePaySaOnly": "التوصيل متاح داخل المملكة العربية السعودية فقط.",
+    "applePayPhoneInvalid": "يرجى إدخال رقم جوال سعودي صحيح (05XXXXXXXX).",
+    "applePayEmailInvalid": "يرجى إدخال بريد إلكتروني صحيح في Apple Pay.",
+    "applePayNameRequired": "يرجى إدخال الاسم في Apple Pay.",
+    "applePayAddressRequired": "يرجى اختيار عنوان توصيل سعودي مكتمل في Apple Pay."
   },
   "YouMayAlsoLike": {
     "dialogLabel": "منتجات قد تعجبك",

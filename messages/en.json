@@ -1891,7 +1891,13 @@
     "applePayUnavailable": "Apple Pay is not available right now. Please choose another payment method.",
     "applePayCancelled": "Apple Pay was cancelled. You can try again or choose another payment method.",
     "applePaySuccess": "Payment successful. Redirecting…",
-    "applePayVerifying": "Verifying your payment…"
+    "applePayVerifying": "Verifying your payment…",
+    "expressOrContinue": "Or fill in your delivery details below",
+    "applePaySaOnly": "Delivery is available within Saudi Arabia only.",
+    "applePayPhoneInvalid": "Please enter a valid Saudi mobile number (05XXXXXXXX).",
+    "applePayEmailInvalid": "Please enter a valid email address in Apple Pay.",
+    "applePayNameRequired": "Please provide your name in Apple Pay.",
+    "applePayAddressRequired": "Please select a complete Saudi shipping address in Apple Pay."
   },
   "YouMayAlsoLike": {
     "dialogLabel": "You may also like these products",

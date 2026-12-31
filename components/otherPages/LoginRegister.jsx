@@ -135,13 +135,13 @@ export default function LoginRegister() {
                 //         }),
                 //     }
                 // );
-                
+
                 // const verifyData = await verifyResponse.json();
 
                 // if (!verifyResponse.ok || !verifyData.message?.toLowerCase().includes("customer")) {
                 //     throw new Error(verifyData.message || "Auto-verification failed. Your account may have been created. Please try to log in.");
                 // }
-                
+
                 // // If verification is successful, log the user in
                 // setSuccess("Account created and verified successfully. Redirecting...");
                 // localStorage.setItem("token", verifyData.access_token);
@@ -283,12 +283,12 @@ export default function LoginRegister() {
             <div className="tab-content pt-2">
                 {/* Login Tab */}
                 <div className={`tab-pane fade ${activeTab === "login" ? "show active" : ""}`}>
-                    {error ? ( <div style={{ color: "red" }}>{error}</div> ) : ( <div style={{ color: "green" }}> {success}</div> )}
+                    {error ? (<div style={{ color: "red" }}>{error}</div>) : (<div style={{ color: "green" }}> {success}</div>)}
                     <div className="pb-3"></div>
 
                     <form onSubmit={onLogin} className="needs-validation">
                         <div className="form-floating mb-3">
-                            <input  name="mobile" type="number" min="0" className="form-control form-control_gray " placeholder={t("mobileLabel")} onChange={validateMobile} required />
+                            <input name="mobile" type="number" min="0" className="form-control form-control_gray " placeholder={t("mobileLabel")} onChange={validateMobile} required />
                             <label>{t("mobileLabel")}</label>
                         </div>
 
@@ -310,7 +310,7 @@ export default function LoginRegister() {
 
                         <div className="customer-option mt-4 text-center">
                             <span className="text-secondary"> {t("noAccount")} </span>{" "}
-                            <button type="button" className={`border-0 bg-transparent btn-text js-show-register ${activeTab === "register" ? "active" : ""}`} onClick={() => setActiveTab("register")} 
+                            <button type="button" className={`border-0 bg-transparent btn-text js-show-register ${activeTab === "register" ? "active" : ""}`} onClick={() => setActiveTab("register")}
                             >
                                 {t("createAccount")}
                             </button>
@@ -320,7 +320,7 @@ export default function LoginRegister() {
 
                 {/* Register Tab */}
                 <div className={`tab-pane fade ${activeTab === "register" ? "show active" : ""}`}>
-                    {error ? ( <div style={{ color: "red" }}>{error}</div> ) : ( <div style={{ color: "green" }}>{success}</div> )}
+                    {error ? (<div style={{ color: "red" }}>{error}</div>) : (<div style={{ color: "green" }}>{success}</div>)}
                     <div className="pb-3"></div>
 
                     {registerStep === 1 && (
@@ -336,7 +336,7 @@ export default function LoginRegister() {
                             </div>
 
                             <div className="form-floating mb-3">
-                                <input name="mobile" type="number" className="form-control form-control_gray" placeholder={t("mobileLabel")} value={regMobile} onChange={(e) => setRegMobile(e.target.value) } required />
+                                <input name="mobile" type="number" className="form-control form-control_gray" placeholder={t("mobileLabel")} value={regMobile} onChange={(e) => setRegMobile(e.target.value)} required />
                                 <label>{t("mobileLabel")}</label>
                             </div>
 

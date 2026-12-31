@@ -3092,4 +3092,83 @@ $gold-gradient-hover: linear-gradient(135deg, darken($gold-light, 6%) 0%, darken
     &--error { color: #c0392b; font-weight: 600; }
     &--info { color: #555; }
   }
+
+  &--express {
+    margin-bottom: 0;
+
+    apple-pay-button {
+      --apple-pay-button-height: 50px;
+      --apple-pay-button-border-radius: 6px;
+    }
+  }
+}
+
+// ============================================================
+// APPLE PAY EXPRESS CHECKOUT (v2) — Top-of-checkout 1-tap card
+// ============================================================
+.cc-express-v2 {
+  margin-bottom: 1rem;
+
+  &__card {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 0.95rem 1.1rem 0.85rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  }
+
+  &__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  &__title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+  }
+
+  &__sub {
+    font-size: 0.76rem;
+    color: #6b6b6b;
+  }
+
+  &__terms {
+    margin: 0.55rem 0 0;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: #777;
+    text-align: center;
+
+    a {
+      color: #1a1a1a;
+      text-decoration: underline;
+    }
+  }
+
+  &__divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.95rem;
+    color: #78716c;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.1);
+    }
+  }
 }
