@@ -1,4 +1,4 @@
-﻿// LOGIN & REGISTER MODULE
+// LOGIN & REGISTER MODULE
 "use client";
 import { safeBtoa, safeAtob } from '@/lib/base64';
 import React, { useEffect, useState } from "react";
@@ -25,9 +25,9 @@ export default function LoginRegister() {
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(null);
 
-    const [registerStep, setRegisterStep] = useState(1);
-    const [otp, setOtp] = useState("");
-    const [customerId, setCustomerId] = useState(null);
+    // const [registerStep, setRegisterStep] = useState(1);
+    // const [otp, setOtp] = useState("");
+    // const [customerId, setCustomerId] = useState(null);
 
     const [regName, setRegName] = useState("");
     const [regEmail, setRegEmail] = useState("");
@@ -105,6 +105,19 @@ export default function LoginRegister() {
             }
 
             const data = await response.json();
+            if (!data.access_token || !data.message?.toLowerCase().includes("customer")) {
+                setError(srv(data.message, "errRegisterFailed"));
+                setSuccess(null);
+            } else {
+                setSuccess(t("accountVerified"));
+                setError(null);
+                localStorage.setItem("token", data.access_token);
+                localStorage.setItem("user", safeBtoa(JSON.stringify(data.data)));
+                setIsLoggedIn(true);
+                router.push(getRedirect() || `/${locale}/account_dashboard`);
+            }
+
+            /* --- OTP STEP COMMENTED OUT ---
             if (data.message.split(" ")[0] !== "OTP") {
                 setError(srv(data.message, "errRegisterFailed"));
                 setSuccess(null);
@@ -113,46 +126,8 @@ export default function LoginRegister() {
                 setError(null);
                 setCustomerId(data?.data?.id || null);
                 setRegisterStep(2); // move to OTP step
-
-                // --- OTP BYPASS START ---
-                // Instead of moving to step 2, we now directly call the verifyOTP endpoint
-                // with a hardcoded OTP. This effectively bypasses the user-facing verification step.
-                // NOTE: This assumes your backend accepts a default OTP like "123456" for development/testing.
-                // setSuccess("Registration successful, logging you in...");
-
-                // const verifyResponse = await fetch(
-                //     `${process.env.NEXT_PUBLIC_API_URL}api/verifyOTP`,
-                //     {
-                //         method: "POST",
-                //         headers: { "Content-Type": "application/json" },
-                //         body: JSON.stringify({
-                //             name: regName.trim(),
-                //             email: regEmail.trim(),
-                //             mobile: regMobile.trim(),
-                //             password: regPassword.trim(),
-                //             otp: "123456", // Hardcoded OTP for bypass
-                //             flag: "signup",
-                //         }),
-                //     }
-                // );
-
-                // const verifyData = await verifyResponse.json();
-
-                // if (!verifyResponse.ok || !verifyData.message?.toLowerCase().includes("customer")) {
-                //     throw new Error(verifyData.message || "Auto-verification failed. Your account may have been created. Please try to log in.");
-                // }
-
-                // // If verification is successful, log the user in
-                // setSuccess("Account created and verified successfully. Redirecting...");
-                // localStorage.setItem("token", verifyData.access_token);
-                // localStorage.setItem("user", safeBtoa(JSON.stringify(verifyData.data)));
-                // setTimeout(
-                //     () =>
-                //         (window.location.href = `/${locale}/account_dashboard`),
-                //     1000
-                // );
-                // --- OTP BYPASS END ---
             }
+            --- END OTP STEP --- */
         } catch (error) {
             setError(error.message);
             console.error(error);
@@ -161,6 +136,7 @@ export default function LoginRegister() {
         }
     }
 
+    /* --- OTP VERIFICATION HANDLER COMMENTED OUT ---
     async function onVerifyOtp(event) {
         event.preventDefault();
         setIsLoading(true);
@@ -192,11 +168,6 @@ export default function LoginRegister() {
                 setSuccess(t("accountVerified"));
                 localStorage.setItem("token", data.access_token);
                 localStorage.setItem("user", safeBtoa(JSON.stringify(data.data)));
-                // setTimeout(
-                //     () =>
-                //         (window.location.href = `/${locale}/account_dashboard`),
-                //     1000
-                // );
                 router.push(getRedirect() || `/${locale}/account_dashboard`);
             }
         } catch (error) {
@@ -205,6 +176,7 @@ export default function LoginRegister() {
             setIsLoading(false);
         }
     }
+    --- END OTP VERIFICATION HANDLER --- */
 
     async function onLogin(event) {
         event.preventDefault();
@@ -323,7 +295,7 @@ export default function LoginRegister() {
                     {error ? (<div style={{ color: "red" }}>{error}</div>) : (<div style={{ color: "green" }}>{success}</div>)}
                     <div className="pb-3"></div>
 
-                    {registerStep === 1 && (
+                    {/* {registerStep === 1 && ( */}
                         <form onSubmit={onRegister} className="needs-validation" >
                             <div className="form-floating mb-3">
                                 <input name="name" type="text" className="form-control form-control_gray" placeholder={t("fullName")} value={regName} onChange={(e) => setRegName(e.target.value)} required />
@@ -364,11 +336,13 @@ export default function LoginRegister() {
                                 type="submit"
                                 disabled={isLoading}
                             >
-                                {isLoading ? t("sendingOtp") : t("register")}
+                                {/* {isLoading ? t("sendingOtp") : t("register")} */}
+                                {isLoading ? t("loadingBtn") : t("register")}
                             </button>
                         </form>
-                    )}
+                    {/* )} */}
 
+                    {/* --- OTP STEP 2 UI COMMENTED OUT ---
                     {registerStep === 2 && (
                         <form onSubmit={onVerifyOtp}>
                             <div className="form-floating mb-3">
@@ -403,6 +377,7 @@ export default function LoginRegister() {
                             </div>
                         </form>
                     )}
+                    --- END OTP STEP 2 UI --- */}
                 </div>
             </div>
         </section>
